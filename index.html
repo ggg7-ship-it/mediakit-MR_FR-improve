@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Money Radar — Media Kit 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #050507;
+            --dark: #0b0b0f;
+            --card: #111116;
+            --card-hover: #16161d;
+            --border: #1e1e28;
+            --text: #f0f0f5;
+            --text-dim: #8888a0;
+            --cyan: #00e5ff;
+            --cyan-soft: #22d3ee;
+            --cyan-glow: rgba(0, 229, 255, 0.08);
+            --green: #00ff88;
+            --purple: #a78bfa;
+            --orange: #ff8c42;
+            --pink: #ff5ea0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--black);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ══════════════════════════════════════
+           GLOBAL UTILITIES
+           ══════════════════════════════════════ */
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--cyan), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-green {
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ══════════════════════════════════════
+           NAVIGATION BAR
+           ══════════════════════════════════════ */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 7, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.6rem 1.4rem;
+            background: var(--cyan);
+            color: var(--black);
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover { box-shadow: 0 0 24px rgba(0, 229, 255, 0.4); transform: translateY(-1px); }
+
+        /* ══════════════════════════════════════
+           HERO — FULL SCREEN SALES OPENER
+           ══════════════════════════════════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated mesh background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0, 229, 255, 0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 70%, rgba(167, 139, 250, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 50% 50%, rgba(0, 255, 136, 0.03) 0%, transparent 50%);
+            animation: meshDrift 25s ease-in-out infinite alternate;
+        }
+
+        /* Grid overlay */
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+
+        @keyframes meshDrift {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.05) translate(-2%, 1%); }
+        }
+
+        .hero-inner { position: relative; z-index: 2; max-width: 860px; }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.45rem 1.2rem;
+            border-radius: 100px;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            background: rgba(0, 229, 255, 0.06);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-pill .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 8px var(--cyan);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.8rem, 6.5vw, 5rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.035em;
+            margin-bottom: 1.75rem;
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .hero-sub strong { color: var(--text); font-weight: 600; }
+
+        .hero-metrics {
+            display: flex;
+            justify-content: center;
+            gap: 1px;
+            background: var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .hero-metric {
+            flex: 1;
+            padding: 1.5rem 1rem;
+            background: var(--card);
+            text-align: center;
+        }
+
+        .hero-metric-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--cyan);
+        }
+
+        .hero-metric-label {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.2rem;
+        }
+
+        /* ══════════════════════════════════════
+           SOCIAL PROOF TICKER
+           ══════════════════════════════════════ */
+        .ticker {
+            padding: 2rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker-track {
+            display: flex;
+            gap: 3rem;
+            animation: scroll 30s linear infinite;
+            width: max-content;
+        }
+
+        .ticker-item {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dim);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .ticker-item span { color: var(--cyan); font-weight: 700; font-size: 1.1rem; }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ══════════════════════════════════════
+           SECTION ARCHITECTURE
+           ══════════════════════════════════════ */
+        .section {
+            padding: 7rem 2rem;
+            position: relative;
+        }
+
+        .section--dark { background: var(--dark); }
+
+        .section--glow {
+            background:
+                radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 229, 255, 0.04) 0%, transparent 70%),
+                var(--black);
+        }
+
+        .section-eyebrow {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--cyan);
+            margin-bottom: 1rem;
+        }
+
+        .section-h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .section-sub {
+            font-size: 1.05rem;
+            color: var(--text-dim);
+            max-width: 560px;
+            line-height: 1.8;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-sub strong { color: var(--text); }
+
+        /* ── CENTERED variant ── */
+        .section--center { text-align: center; }
+        .section--center .section-sub { margin-left: auto; margin-right: auto; }
+
+        /* ══════════════════════════════════════
+           PROBLEM / SOLUTION SPLIT
+           ══════════════════════════════════════ */
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .split-card {
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .split-card--problem {
+            background: linear-gradient(160deg, rgba(255, 92, 92, 0.04), transparent 60%);
+            border-color: rgba(255, 92, 92, 0.12);
+        }
+
+        .split-card--solution {
+            background: linear-gradient(160deg, rgba(0, 229, 255, 0.05), transparent 60%);
+            border-color: rgba(0, 229, 255, 0.15);
+        }
+
+        .split-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .split-card--problem h3 { color: #ff5c5c; }
+        .split-card--solution h3 { color: var(--cyan); }
+
+        .split-card p { color: var(--text-dim); line-height: 1.85; font-size: 0.95rem; }
+
+        /* ══════════════════════════════════════
+           ECOSYSTEM CARDS
+           ══════════════════════════════════════ */
+        .eco-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .eco-cell {
+            background: var(--card);
+            padding: 2rem;
+            transition: background 0.3s;
+        }
+
+        .eco-cell:hover { background: var(--card-hover); }
+
+        .eco-tag {
+            display: inline-block;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.85rem;
+        }
+
+        .eco-tag--yt { background: rgba(255, 0, 0, 0.1); color: #ff4444; }
+        .eco-tag--x { background: rgba(255,255,255,0.06); color: #ccc; }
+        .eco-tag--tg { background: rgba(0, 136, 204, 0.1); color: #33bbee; }
+        .eco-tag--web { background: rgba(0, 229, 255, 0.08); color: var(--cyan); }
+        .eco-tag--news { background: rgba(255, 140, 66, 0.1); color: var(--orange); }
+        .eco-tag--social { background: rgba(167, 139, 250, 0.1); color: var(--purple); }
+
+        .eco-cell h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .eco-cell p { color: var(--text-dim); font-size: 0.88rem; line-height: 1.7; }
+
+        .eco-nums {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .eco-num strong {
+            display: block;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .eco-num small {
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        /* ══════════════════════════════════════
+           FLAGS — INTERNATIONAL
+           ══════════════════════════════════════ */
+        .flag-row {
+            display: flex;
+            gap: 1px;
+            background: var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .flag-cell {
+            flex: 1;
+            background: var(--card);
+            padding: 1.5rem;
+            text-align: center;
+            transition: background 0.3s;
+            min-width: 140px;
+        }
+
+        .flag-cell:hover { background: var(--card-hover); }
+
+        .flag-cell .emoji { font-size: 2rem; margin-bottom: 0.6rem; display: block; }
+
+        .flag-cell h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .flag-cell span { font-size: 0.72rem; color: var(--text-dim); }
+
+        /* ══════════════════════════════════════
+           BIG NUMBERS ROW
+           ══════════════════════════════════════ */
+        .numbers-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .number-cell {
+            background: var(--card);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .number-cell::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 25%; right: 25%;
+            height: 2px;
+            border-radius: 0 0 4px 4px;
+        }
+
+        .number-cell:nth-child(1)::before { background: var(--cyan); }
+        .number-cell:nth-child(2)::before { background: var(--green); }
+        .number-cell:nth-child(3)::before { background: var(--orange); }
+        .number-cell:nth-child(4)::before { background: var(--purple); }
+
+        .number-big {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 800;
+        }
+
+        .number-cell:nth-child(1) .number-big { color: var(--cyan); }
+        .number-cell:nth-child(2) .number-big { color: var(--green); }
+        .number-cell:nth-child(3) .number-big { color: var(--orange); }
+        .number-cell:nth-child(4) .number-big { color: var(--purple); }
+
+        .number-label {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 0.3rem;
+        }
+
+        /* ══════════════════════════════════════
+           AUDIENCE SECTION
+           ══════════════════════════════════════ */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .audience-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+        }
+
+        .audience-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.75rem;
+            color: var(--text-dim);
+        }
+
+        /* bars */
+        .bar { margin-bottom: 1.1rem; }
+        .bar-top { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.35rem; }
+        .bar-top .pct { color: var(--text-dim); font-variant-numeric: tabular-nums; }
+        .bar-track { height: 4px; background: rgba(255,255,255,0.04); border-radius: 99px; }
+        .bar-fill { height: 100%; border-radius: 99px; }
+        .bar:nth-child(2) .bar-fill { background: var(--cyan); }
+        .bar:nth-child(3) .bar-fill { background: var(--cyan-soft); }
+        .bar:nth-child(4) .bar-fill { background: var(--purple); }
+        .bar:nth-child(5) .bar-fill { background: var(--orange); }
+        .bar:nth-child(6) .bar-fill { background: var(--pink); }
+        .bar:nth-child(7) .bar-fill { background: var(--text-dim); }
+
+        /* profile list */
+        .profile-list { list-style: none; display: flex; flex-direction: column; gap: 1.1rem; }
+
+        .profile-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .profile-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .profile-list li span { color: var(--text-dim); font-size: 0.9rem; }
+        .profile-list li strong { color: var(--text); font-weight: 600; }
+
+        /* ══════════════════════════════════════
+           WHY US — VALUE PROPS
+           ══════════════════════════════════════ */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .value-cell {
+            background: var(--card);
+            padding: 2.5rem 2rem;
+            transition: background 0.3s;
+        }
+
+        .value-cell:hover { background: var(--card-hover); }
+
+        .value-icon {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            background: var(--cyan-glow);
+            border: 1px solid rgba(0, 229, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .value-cell h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .value-cell p { color: var(--text-dim); font-size: 0.85rem; line-height: 1.7; }
+
+        /* ══════════════════════════════════════
+           PARTNERSHIP FORMATS
+           ══════════════════════════════════════ */
+        .formats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .format-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .format-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .format-card:hover { border-color: rgba(0, 229, 255, 0.2); transform: translateY(-3px); }
+        .format-card:hover::before { opacity: 1; }
+
+        .format-label {
+            font-size: 0.6rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--cyan);
+            margin-bottom: 0.85rem;
+        }
+
+        .format-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+        }
+
+        .format-card p { color: var(--text-dim); font-size: 0.88rem; line-height: 1.75; flex: 1; }
+
+        .format-ideal {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        .format-ideal strong { color: var(--green); }
+
+        /* ══════════════════════════════════════
+           CTA — FINAL CLOSE
+           ══════════════════════════════════════ */
+        .cta {
+            text-align: center;
+            padding: 8rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 50% 100%, rgba(0, 229, 255, 0.06), transparent 70%),
+                radial-gradient(ellipse 50% 40% at 30% 80%, rgba(167, 139, 250, 0.04), transparent 60%);
+        }
+
+        .cta-inner { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; }
+
+        .cta h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+        }
+
+        .cta p {
+            color: var(--text-dim);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 3rem; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.8rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn--primary {
+            background: var(--cyan);
+            color: var(--black);
+        }
+
+        .btn--primary:hover {
+            box-shadow: 0 0 32px rgba(0, 229, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .btn--ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn--ghost:hover {
+            border-color: var(--cyan);
+            background: var(--cyan-glow);
+        }
+
+        .contact-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .contact-item a { color: var(--text); text-decoration: none; transition: color 0.2s; }
+        .contact-item a:hover { color: var(--cyan); }
+
+        /* ══════════════════════════════════════
+           FOOTER
+           ══════════════════════════════════════ */
+        footer {
+            text-align: center;
+            padding: 2.5rem 2rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        /* ══════════════════════════════════════
+           RESPONSIVE
+           ══════════════════════════════════════ */
+        @media (max-width: 768px) {
+            .split, .audience-grid { grid-template-columns: 1fr; }
+            .numbers-row { grid-template-columns: repeat(2, 1fr); }
+            .value-grid { grid-template-columns: 1fr; }
+            .flag-row { flex-wrap: wrap; }
+            .flag-cell { min-width: 45%; }
+            .hero-metrics { flex-direction: column; border-radius: 16px; }
+            .hero-metric { padding: 1.2rem; }
+            .contact-row { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-logo">MONEY <span class="gradient-text">RADAR</span></div>
+    <a href="mailto:greg@moneyradar.org" class="nav-cta">Parlons-en →</a>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-pill"><span class="dot"></span> Media Kit 2026</div>
+        <h1>Votre marque fintech<br>mérite une <span class="gradient-text">audience<br>qui investit.</span></h1>
+        <p class="hero-sub">
+            Money Radar est le <strong>premier média finance & crypto en Europe francophone</strong>.
+            Nous ne faisons pas de la visibilité — nous créons de la confiance
+            entre votre marque et des investisseurs actifs.
+        </p>
+        <div class="hero-metrics">
+            <div class="hero-metric">
+                <div class="hero-metric-num">4,2M+</div>
+                <div class="hero-metric-label">Vues / 90 jours</div>
+            </div>
+            <div class="hero-metric">
+                <div class="hero-metric-num">8+</div>
+                <div class="hero-metric-label">Chaînes YouTube</div>
+            </div>
+            <div class="hero-metric">
+                <div class="hero-metric-num">5</div>
+                <div class="hero-metric-label">Langues</div>
+            </div>
+            <div class="hero-metric">
+                <div class="hero-metric-num">90%</div>
+                <div class="hero-metric-label">Investisseurs actifs</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ TICKER ═══════════ -->
+<div class="ticker">
+    <div class="ticker-track">
+        <div class="ticker-item">YouTube Finance <span>4,2M vues/trim.</span></div>
+        <div class="ticker-item">Crypto <span>DeFi · NFT · Blockchain</span></div>
+        <div class="ticker-item">Newsletter <span>Dizaines de milliers d'abonnés</span></div>
+        <div class="ticker-item">International <span>FR · DE · EN · ES · PT</span></div>
+        <div class="ticker-item">Audience <span>90% investisseurs actifs</span></div>
+        <div class="ticker-item">SEO <span>moneyradar.org</span></div>
+        <div class="ticker-item">Watch time <span>449K heures/trim.</span></div>
+        <div class="ticker-item">Croissance <span>+21K abonnés/trim.</span></div>
+        <!-- duplicate for infinite scroll -->
+        <div class="ticker-item">YouTube Finance <span>4,2M vues/trim.</span></div>
+        <div class="ticker-item">Crypto <span>DeFi · NFT · Blockchain</span></div>
+        <div class="ticker-item">Newsletter <span>Dizaines de milliers d'abonnés</span></div>
+        <div class="ticker-item">International <span>FR · DE · EN · ES · PT</span></div>
+        <div class="ticker-item">Audience <span>90% investisseurs actifs</span></div>
+        <div class="ticker-item">SEO <span>moneyradar.org</span></div>
+        <div class="ticker-item">Watch time <span>449K heures/trim.</span></div>
+        <div class="ticker-item">Croissance <span>+21K abonnés/trim.</span></div>
+    </div>
+</div>
+
+<!-- ═══════════ PROBLEM / SOLUTION ═══════════ -->
+<section class="section section--dark">
+    <div class="container">
+        <div class="section-eyebrow">Pourquoi Money Radar</div>
+        <h2 class="section-h2">Le problème que nous résolvons<br>pour les marques finance.</h2>
+        <p class="section-sub">Toucher des investisseurs éduqués, engagés, et <strong>prêts à agir</strong>. Pas des spectateurs passifs. Des décideurs.</p>
+
+        <div class="split">
+            <div class="split-card split-card--problem">
+                <h3>⚠ Le problème</h3>
+                <p>Les marques fintech dépensent des fortunes en acquisition payante auprès d'audiences froides. Le taux de conversion est faible, la confiance est absente, et le coût par client qualifié explose. Les influenceurs généralistes n'ont ni la crédibilité ni l'audience pour porter un message financier complexe.</p>
+            </div>
+            <div class="split-card split-card--solution">
+                <h3>✦ Notre réponse</h3>
+                <p>Money Radar a bâti une communauté de passionnés de finance, crypto et investissement. Notre audience ne scrolle pas — elle étudie, compare, et passe à l'action. Quand nous recommandons une plateforme, nos viewers ouvrent un compte. C'est la puissance d'un média de confiance dans une verticale où la confiance est tout.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ ECOSYSTEM ═══════════ -->
+<section class="section section--glow">
+    <div class="container">
+        <div class="section-eyebrow">Notre écosystème</div>
+        <h2 class="section-h2">Un réseau média multi-canal,<br>pensé pour la <span class="gradient-text">finance.</span></h2>
+        <p class="section-sub">Chaque canal a sa mission. Ensemble, ils forment un tunnel <strong>découverte → éducation → conversion</strong> pour votre marque.</p>
+
+        <div class="eco-grid">
+            <div class="eco-cell">
+                <div class="eco-tag eco-tag--yt">▶ YouTube — Chaîne principale</div>
+                <h3>MoneyRadar</h3>
+                <p>La chaîne phare. Économie, investissement, finance personnelle. Chaque vidéo guide vers des décisions financières éclairées.</p>
+                <div class="eco-nums">
+                    <div class="eco-num"><strong>4,2M</strong><small>Vues / 90j</small></div>
+                    <div class="eco-num"><strong>+21K</strong><small>Abonnés / 90j</small></div>
+                    <div class="eco-num"><strong>449K h</strong><small>Watch time</small></div>
+                </div>
+            </div>
+            <div class="eco-cell">
+                <div class="eco-tag eco-tag--yt">▶ YouTube — Crypto</div>
+                <h3>MoneyRadar Crypto</h3>
+                <p>DeFi, NFT, analyse de projets, tutos blockchain. L'entrée idéale pour les marques crypto visant un public francophone éduqué.</p>
+            </div>
+            <div class="eco-cell">
+                <div class="eco-tag eco-tag--yt">▶ YouTube — Reviews</div>
+                <h3>MoneyRadar Avis</h3>
+                <p>Tests détaillés de plateformes financières. Le format parfait pour générer confiance et inscriptions qualifiées.</p>
+            </div>
+            <div class="eco-cell">
+                <div class="eco-tag eco-tag--yt">▶ YouTube — Tech & IA</div>
+                <h3>FutureRadar</h3>
+                <p>IA, robotique, biotech, espace. Pour les marques tech-forward qui veulent associer leur image à l'innovation.</p>
+            </div>
+            <div class="eco-cell">
+                <div class="eco-tag eco-tag--web">🌐 SEO</div>
+                <h3>moneyradar.org</h3>
+                <p>Guides d'investissement, comparatifs SEO-optimisés. Du trafic organique qualifié qui travaille pour votre marque 24h/24.</p>
+            </div>
+            <div class="eco-cell">
+                <div class="eco-tag eco-tag--news">📨 Newsletter</div>
+                <h3>3 Newsletters Substack</h3>
+                <p>Finance, Crypto, Tech. Des dizaines de milliers d'abonnés. Un accès direct à la boîte mail de votre cible idéale.</p>
+            </div>
+            <div class="eco-cell">
+                <div class="eco-tag eco-tag--x">𝕏 Twitter</div>
+                <h3>X / Twitter</h3>
+                <p>3 comptes actifs. Veille de marché en temps réel, threads viraux. Amplification garantie de chaque campagne.</p>
+            </div>
+            <div class="eco-cell">
+                <div class="eco-tag eco-tag--social">📱 Social</div>
+                <h3>Instagram · TikTok · Threads</h3>
+                <p>Formats courts, reels, stories. Couverture maximale sur tous les points de contact.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ INTERNATIONAL ═══════════ -->
+<section class="section section--dark">
+    <div class="container">
+        <div class="section-eyebrow">Expansion internationale</div>
+        <h2 class="section-h2">Votre campagne,<br>dans <span class="gradient-text-green">5 langues.</span></h2>
+        <p class="section-sub">Nos chaînes de review internationales vous permettent de lancer des campagnes multi-marchés depuis <strong>un seul partenariat</strong>.</p>
+
+        <div class="flag-row">
+            <div class="flag-cell"><span class="emoji">🇫🇷</span><h4>MoneyRadar</h4><span>France</span></div>
+            <div class="flag-cell"><span class="emoji">🇩🇪</span><h4>GeldNavigator</h4><span>Allemagne</span></div>
+            <div class="flag-cell"><span class="emoji">🇬🇧</span><h4>MoneyNavigator</h4><span>International</span></div>
+            <div class="flag-cell"><span class="emoji">🇪🇸</span><h4>NaviDineraria</h4><span>Espagne</span></div>
+            <div class="flag-cell"><span class="emoji">🇧🇷</span><h4>Navegador</h4><span>Portugal / Brésil</span></div>
+            <div class="flag-cell"><span class="emoji">🇺🇸</span><h4>US Channel</h4><span>Coming soon</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ BIG NUMBERS ═══════════ -->
+<section class="section section--center">
+    <div class="container">
+        <div class="section-eyebrow">Notre portée</div>
+        <h2 class="section-h2">Des chiffres qui parlent.</h2>
+        <p class="section-sub">Performance mesurée sur les 90 derniers jours — chaîne principale uniquement.</p>
+
+        <div class="numbers-row">
+            <div class="number-cell">
+                <div class="number-big">4,2M</div>
+                <div class="number-label">Vues totales</div>
+            </div>
+            <div class="number-cell">
+                <div class="number-big">449K h</div>
+                <div class="number-label">Temps de visionnage</div>
+            </div>
+            <div class="number-cell">
+                <div class="number-big">+21K</div>
+                <div class="number-label">Nouveaux abonnés</div>
+            </div>
+            <div class="number-cell">
+                <div class="number-big">5</div>
+                <div class="number-label">Langues couvertes</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ AUDIENCE ═══════════ -->
+<section class="section section--dark">
+    <div class="container">
+        <div class="section-eyebrow">Notre audience</div>
+        <h2 class="section-h2">Pas des spectateurs.<br><span class="gradient-text">Des investisseurs.</span></h2>
+        <p class="section-sub"><strong>90% de notre audience investit activement</strong> en crypto et en bourse. C'est l'audience dont votre marque rêve.</p>
+
+        <div class="audience-grid">
+            <div class="audience-card">
+                <h3>Répartition par âge</h3>
+                <div class="bar"><div class="bar-top"><span>35–44 ans</span><span class="pct">31,0%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%; background: var(--cyan);"></div></div></div>
+                <div class="bar"><div class="bar-top"><span>45–54 ans</span><span class="pct">23,7%</span></div><div class="bar-track"><div class="bar-fill" style="width:76%; background: var(--cyan-soft);"></div></div></div>
+                <div class="bar"><div class="bar-top"><span>25–34 ans</span><span class="pct">22,2%</span></div><div class="bar-track"><div class="bar-fill" style="width:72%; background: var(--purple);"></div></div></div>
+                <div class="bar"><div class="bar-top"><span>55–64 ans</span><span class="pct">13,2%</span></div><div class="bar-track"><div class="bar-fill" style="width:43%; background: var(--orange);"></div></div></div>
+                <div class="bar"><div class="bar-top"><span>65+ ans</span><span class="pct">6,7%</span></div><div class="bar-track"><div class="bar-fill" style="width:22%; background: var(--pink);"></div></div></div>
+                <div class="bar"><div class="bar-top"><span>18–24 ans</span><span class="pct">3,3%</span></div><div class="bar-track"><div class="bar-fill" style="width:11%; background: var(--text-dim);"></div></div></div>
+            </div>
+            <div class="audience-card">
+                <h3>Profil type</h3>
+                <ul class="profile-list">
+                    <li><div class="profile-dot" style="background: var(--cyan);"></div><span><strong>93,9% hommes</strong> — Décideurs financiers</span></li>
+                    <li><div class="profile-dot" style="background: var(--green);"></div><span><strong>27% entrepreneurs</strong> — Chefs d'entreprise & indépendants</span></li>
+                    <li><div class="profile-dot" style="background: var(--purple);"></div><span><strong>57% salariés</strong> — Cadres & employés actifs</span></li>
+                    <li><div class="profile-dot" style="background: var(--orange);"></div><span><strong>90% investisseurs</strong> — Crypto & actions en portefeuille</span></li>
+                    <li><div class="profile-dot" style="background: var(--pink);"></div><span><strong>25-54 ans</strong> — Cœur de cible (76,9% de l'audience)</span></li>
+                    <li><div class="profile-dot" style="background: var(--text-dim);"></div><span><strong>16% autres</strong> — Étudiants, retraités</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ WHY US ═══════════ -->
+<section class="section section--glow section--center">
+    <div class="container">
+        <div class="section-eyebrow">Notre différence</div>
+        <h2 class="section-h2">Pourquoi les marques fintech<br>choisissent <span class="gradient-text">Money Radar.</span></h2>
+        <p class="section-sub">Nous ne vendons pas de la pub. Nous créons des <strong>ponts de confiance</strong> entre votre produit et des gens prêts à l'utiliser.</p>
+
+        <div class="value-grid">
+            <div class="value-cell">
+                <div class="value-icon">🎯</div>
+                <h3>Audience ultra-qualifiée</h3>
+                <p>90% d'investisseurs actifs. Pas de dilution. Chaque vue est un prospect qui comprend déjà votre langage.</p>
+            </div>
+            <div class="value-cell">
+                <div class="value-icon">🤝</div>
+                <h3>Confiance éditoriale</h3>
+                <p>Des années de contenu éducatif ont forgé un lien de confiance rare. Quand Money Radar parle, la communauté écoute et agit.</p>
+            </div>
+            <div class="value-cell">
+                <div class="value-icon">🌍</div>
+                <h3>Portée internationale</h3>
+                <p>Un partenariat, 5 langues. France, Allemagne, Espagne, Portugal, monde anglophone. Scalez sans multiplier les contacts.</p>
+            </div>
+            <div class="value-cell">
+                <div class="value-icon">📐</div>
+                <h3>Formats sur-mesure</h3>
+                <p>De l'intégration vidéo au contenu dédié, chaque format est conçu pour maximiser votre ROI et vos inscriptions.</p>
+            </div>
+            <div class="value-cell">
+                <div class="value-icon">📈</div>
+                <h3>SEO qui travaille 24/7</h3>
+                <p>Nos articles sur moneyradar.org génèrent du trafic qualifié en continu, longtemps après la publication.</p>
+            </div>
+            <div class="value-cell">
+                <div class="value-icon">💡</div>
+                <h3>Multi-canal natif</h3>
+                <p>YouTube, newsletters, X, Telegram, SEO — votre message touche votre cible où qu'elle se trouve.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ FORMATS ═══════════ -->
+<section class="section section--dark">
+    <div class="container">
+        <div class="section-eyebrow">Formats de partenariat</div>
+        <h2 class="section-h2">Choisissez comment faire<br><span class="gradient-text-green">briller votre marque.</span></h2>
+        <p class="section-sub">Chaque format a été testé et optimisé pour <strong>maximiser l'impact</strong> auprès d'une audience financière exigeante.</p>
+
+        <div class="formats-grid">
+            <div class="format-card">
+                <div class="format-label">★ Populaire</div>
+                <h3>Intégration Vidéo</h3>
+                <p>Segment promotionnel de 60 à 90 secondes intégré en introduction de vidéo. Votre marque bénéficie de la crédibilité du contenu éditorial qui suit.</p>
+                <div class="format-ideal"><strong>Idéal pour :</strong> Notoriété + premiers signups</div>
+            </div>
+            <div class="format-card">
+                <div class="format-label">★★ Premium</div>
+                <h3>Vidéo Dédiée</h3>
+                <p>Une vidéo entièrement consacrée à votre produit. Test approfondi, démonstration, tutoriel — le format qui génère le plus de conversions.</p>
+                <div class="format-ideal"><strong>Idéal pour :</strong> Conversions massives + éducation produit</div>
+            </div>
+            <div class="format-card">
+                <div class="format-label">SEO</div>
+                <h3>Article Web</h3>
+                <p>Contenu SEO optimisé sur moneyradar.org. Votre marque apparaît dans les résultats de recherche et attire du trafic qualifié pendant des mois.</p>
+                <div class="format-ideal"><strong>Idéal pour :</strong> Trafic long terme + autorité de marque</div>
+            </div>
+            <div class="format-card">
+                <div class="format-label">Multi-plateforme</div>
+                <h3>Pack Social Media</h3>
+                <p>Publication sponsorisée sur l'ensemble de nos réseaux : X, Instagram, TikTok, Threads, Facebook. Couverture maximale en une seule activation.</p>
+                <div class="format-ideal"><strong>Idéal pour :</strong> Visibilité omni-canal</div>
+            </div>
+            <div class="format-card">
+                <div class="format-label">Direct</div>
+                <h3>Intégration Newsletter</h3>
+                <p>Paragraphe promotionnel en introduction de nos newsletters Substack. Accès direct à la boîte mail de dizaines de milliers d'investisseurs.</p>
+                <div class="format-ideal"><strong>Idéal pour :</strong> Engagement direct + rappel de marque</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ CTA ═══════════ -->
+<section class="cta">
+    <div class="cta-inner">
+        <h2>Prêt à faire briller<br>votre marque <span class="gradient-text">fintech</span> ?</h2>
+        <p>Discutons de votre prochaine campagne. Nous construisons des partenariats sur-mesure qui génèrent des résultats mesurables.</p>
+        <div class="cta-buttons">
+            <a href="mailto:greg@moneyradar.org" class="btn btn--primary">Parlons-en →</a>
+            <a href="#" class="btn btn--ghost">Voir la grille tarifaire</a>
+        </div>
+        <div class="contact-row">
+            <div class="contact-item">✉️ <a href="mailto:greg@moneyradar.org">greg@moneyradar.org</a></div>
+            <div class="contact-item">📱 <a href="https://wa.me/821068529970">+82 10 6852 9970</a></div>
+            <div class="contact-item">✈️ <a href="https://t.me/MoneyRadar_FR">@MoneyRadar_FR</a></div>
+        </div>
+    </div>
+</section>
+
+<footer>© 2026 Money Radar — Investissement · Économie · Finance · Crypto</footer>
+
+</body>
+</html>
