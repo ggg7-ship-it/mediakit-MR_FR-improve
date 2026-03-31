@@ -1,1097 +1,494 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Money Radar — Media Kit 2026</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --black: #050507;
-            --dark: #0b0b0f;
-            --card: #111116;
-            --card-hover: #16161d;
-            --border: #1e1e28;
-            --text: #f0f0f5;
-            --text-dim: #8888a0;
-            --cyan: #00e5ff;
-            --cyan-soft: #22d3ee;
-            --cyan-glow: rgba(0, 229, 255, 0.08);
-            --green: #00ff88;
-            --purple: #a78bfa;
-            --orange: #ff8c42;
-            --pink: #ff5ea0;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--black);
-            color: var(--text);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* ══════════════════════════════════════
-           GLOBAL UTILITIES
-           ══════════════════════════════════════ */
-        .container { max-width: 1140px; margin: 0 auto; padding: 0 2rem; }
-
-        .gradient-text {
-            background: linear-gradient(135deg, var(--cyan), var(--purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .gradient-text-green {
-            background: linear-gradient(135deg, var(--green), var(--cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        /* ══════════════════════════════════════
-           NAVIGATION BAR
-           ══════════════════════════════════════ */
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            padding: 1.25rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: rgba(5, 5, 7, 0.7);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-        }
-
-        .nav-logo {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 700;
-            font-size: 1.15rem;
-            letter-spacing: -0.02em;
-        }
-
-        .nav-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            padding: 0.6rem 1.4rem;
-            background: var(--cyan);
-            color: var(--black);
-            font-weight: 600;
-            font-size: 0.85rem;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-
-        .nav-cta:hover { box-shadow: 0 0 24px rgba(0, 229, 255, 0.4); transform: translateY(-1px); }
-
-        /* ══════════════════════════════════════
-           HERO — FULL SCREEN SALES OPENER
-           ══════════════════════════════════════ */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 8rem 2rem 6rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Animated mesh background */
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0, 229, 255, 0.07) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 50% at 80% 70%, rgba(167, 139, 250, 0.06) 0%, transparent 60%),
-                radial-gradient(ellipse 40% 40% at 50% 50%, rgba(0, 255, 136, 0.03) 0%, transparent 50%);
-            animation: meshDrift 25s ease-in-out infinite alternate;
-        }
-
-        /* Grid overlay */
-        .hero::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
-            background-size: 80px 80px;
-            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-        }
-
-        @keyframes meshDrift {
-            0% { transform: scale(1) translate(0, 0); }
-            100% { transform: scale(1.05) translate(-2%, 1%); }
-        }
-
-        .hero-inner { position: relative; z-index: 2; max-width: 860px; }
-
-        .hero-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            padding: 0.45rem 1.2rem;
-            border-radius: 100px;
-            border: 1px solid rgba(0, 229, 255, 0.2);
-            background: rgba(0, 229, 255, 0.06);
-            font-size: 0.78rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--cyan);
-            margin-bottom: 2.5rem;
-        }
-
-        .hero-pill .dot {
-            width: 6px; height: 6px;
-            border-radius: 50%;
-            background: var(--cyan);
-            box-shadow: 0 0 8px var(--cyan);
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        .hero h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2.8rem, 6.5vw, 5rem);
-            font-weight: 800;
-            line-height: 1.08;
-            letter-spacing: -0.035em;
-            margin-bottom: 1.75rem;
-        }
-
-        .hero-sub {
-            font-size: 1.2rem;
-            color: var(--text-dim);
-            max-width: 600px;
-            margin: 0 auto 3rem;
-            line-height: 1.8;
-        }
-
-        .hero-sub strong { color: var(--text); font-weight: 600; }
-
-        .hero-metrics {
-            display: flex;
-            justify-content: center;
-            gap: 1px;
-            background: var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-            max-width: 680px;
-            margin: 0 auto;
-        }
-
-        .hero-metric {
-            flex: 1;
-            padding: 1.5rem 1rem;
-            background: var(--card);
-            text-align: center;
-        }
-
-        .hero-metric-num {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--cyan);
-        }
-
-        .hero-metric-label {
-            font-size: 0.7rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-top: 0.2rem;
-        }
-
-        /* ══════════════════════════════════════
-           SOCIAL PROOF TICKER
-           ══════════════════════════════════════ */
-        .ticker {
-            padding: 2rem 0;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            overflow: hidden;
-            position: relative;
-        }
-
-        .ticker-track {
-            display: flex;
-            gap: 3rem;
-            animation: scroll 30s linear infinite;
-            width: max-content;
-        }
-
-        .ticker-item {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--text-dim);
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-        }
-
-        .ticker-item span { color: var(--cyan); font-weight: 700; font-size: 1.1rem; }
-
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-
-        /* ══════════════════════════════════════
-           SECTION ARCHITECTURE
-           ══════════════════════════════════════ */
-        .section {
-            padding: 7rem 2rem;
-            position: relative;
-        }
-
-        .section--dark { background: var(--dark); }
-
-        .section--glow {
-            background:
-                radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 229, 255, 0.04) 0%, transparent 70%),
-                var(--black);
-        }
-
-        .section-eyebrow {
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: var(--cyan);
-            margin-bottom: 1rem;
-        }
-
-        .section-h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2rem, 4vw, 3.2rem);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            line-height: 1.15;
-            margin-bottom: 1rem;
-        }
-
-        .section-sub {
-            font-size: 1.05rem;
-            color: var(--text-dim);
-            max-width: 560px;
-            line-height: 1.8;
-            margin-bottom: 3.5rem;
-        }
-
-        .section-sub strong { color: var(--text); }
-
-        /* ── CENTERED variant ── */
-        .section--center { text-align: center; }
-        .section--center .section-sub { margin-left: auto; margin-right: auto; }
-
-        /* ══════════════════════════════════════
-           PROBLEM / SOLUTION SPLIT
-           ══════════════════════════════════════ */
-        .split {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .split-card {
-            padding: 2.5rem;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-        }
-
-        .split-card--problem {
-            background: linear-gradient(160deg, rgba(255, 92, 92, 0.04), transparent 60%);
-            border-color: rgba(255, 92, 92, 0.12);
-        }
-
-        .split-card--solution {
-            background: linear-gradient(160deg, rgba(0, 229, 255, 0.05), transparent 60%);
-            border-color: rgba(0, 229, 255, 0.15);
-        }
-
-        .split-card h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .split-card--problem h3 { color: #ff5c5c; }
-        .split-card--solution h3 { color: var(--cyan); }
-
-        .split-card p { color: var(--text-dim); line-height: 1.85; font-size: 0.95rem; }
-
-        /* ══════════════════════════════════════
-           ECOSYSTEM CARDS
-           ══════════════════════════════════════ */
-        .eco-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1px;
-            background: var(--border);
-            border-radius: 20px;
-            overflow: hidden;
-        }
-
-        .eco-cell {
-            background: var(--card);
-            padding: 2rem;
-            transition: background 0.3s;
-        }
-
-        .eco-cell:hover { background: var(--card-hover); }
-
-        .eco-tag {
-            display: inline-block;
-            padding: 0.25rem 0.65rem;
-            border-radius: 6px;
-            font-size: 0.65rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-bottom: 0.85rem;
-        }
-
-        .eco-tag--yt { background: rgba(255, 0, 0, 0.1); color: #ff4444; }
-        .eco-tag--x { background: rgba(255,255,255,0.06); color: #ccc; }
-        .eco-tag--tg { background: rgba(0, 136, 204, 0.1); color: #33bbee; }
-        .eco-tag--web { background: rgba(0, 229, 255, 0.08); color: var(--cyan); }
-        .eco-tag--news { background: rgba(255, 140, 66, 0.1); color: var(--orange); }
-        .eco-tag--social { background: rgba(167, 139, 250, 0.1); color: var(--purple); }
-
-        .eco-cell h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .eco-cell p { color: var(--text-dim); font-size: 0.88rem; line-height: 1.7; }
-
-        .eco-nums {
-            display: flex;
-            gap: 1.5rem;
-            margin-top: 1.1rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .eco-num strong {
-            display: block;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--text);
-        }
-
-        .eco-num small {
-            font-size: 0.65rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-        }
-
-        /* ══════════════════════════════════════
-           FLAGS — INTERNATIONAL
-           ══════════════════════════════════════ */
-        .flag-row {
-            display: flex;
-            gap: 1px;
-            background: var(--border);
-            border-radius: 16px;
-            overflow: hidden;
-        }
-
-        .flag-cell {
-            flex: 1;
-            background: var(--card);
-            padding: 1.5rem;
-            text-align: center;
-            transition: background 0.3s;
-            min-width: 140px;
-        }
-
-        .flag-cell:hover { background: var(--card-hover); }
-
-        .flag-cell .emoji { font-size: 2rem; margin-bottom: 0.6rem; display: block; }
-
-        .flag-cell h4 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 0.15rem;
-        }
-
-        .flag-cell span { font-size: 0.72rem; color: var(--text-dim); }
-
-        /* ══════════════════════════════════════
-           BIG NUMBERS ROW
-           ══════════════════════════════════════ */
-        .numbers-row {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border-radius: 20px;
-            overflow: hidden;
-        }
-
-        .number-cell {
-            background: var(--card);
-            padding: 2.5rem 1.5rem;
-            text-align: center;
-            position: relative;
-        }
-
-        .number-cell::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 25%; right: 25%;
-            height: 2px;
-            border-radius: 0 0 4px 4px;
-        }
-
-        .number-cell:nth-child(1)::before { background: var(--cyan); }
-        .number-cell:nth-child(2)::before { background: var(--green); }
-        .number-cell:nth-child(3)::before { background: var(--orange); }
-        .number-cell:nth-child(4)::before { background: var(--purple); }
-
-        .number-big {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2rem, 3.5vw, 3rem);
-            font-weight: 800;
-        }
-
-        .number-cell:nth-child(1) .number-big { color: var(--cyan); }
-        .number-cell:nth-child(2) .number-big { color: var(--green); }
-        .number-cell:nth-child(3) .number-big { color: var(--orange); }
-        .number-cell:nth-child(4) .number-big { color: var(--purple); }
-
-        .number-label {
-            font-size: 0.72rem;
-            color: var(--text-dim);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-top: 0.3rem;
-        }
-
-        /* ══════════════════════════════════════
-           AUDIENCE SECTION
-           ══════════════════════════════════════ */
-        .audience-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
-
-        .audience-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 2.5rem;
-        }
-
-        .audience-card h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin-bottom: 1.75rem;
-            color: var(--text-dim);
-        }
-
-        /* bars */
-        .bar { margin-bottom: 1.1rem; }
-        .bar-top { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 0.35rem; }
-        .bar-top .pct { color: var(--text-dim); font-variant-numeric: tabular-nums; }
-        .bar-track { height: 4px; background: rgba(255,255,255,0.04); border-radius: 99px; }
-        .bar-fill { height: 100%; border-radius: 99px; }
-        .bar:nth-child(2) .bar-fill { background: var(--cyan); }
-        .bar:nth-child(3) .bar-fill { background: var(--cyan-soft); }
-        .bar:nth-child(4) .bar-fill { background: var(--purple); }
-        .bar:nth-child(5) .bar-fill { background: var(--orange); }
-        .bar:nth-child(6) .bar-fill { background: var(--pink); }
-        .bar:nth-child(7) .bar-fill { background: var(--text-dim); }
-
-        /* profile list */
-        .profile-list { list-style: none; display: flex; flex-direction: column; gap: 1.1rem; }
-
-        .profile-list li {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .profile-dot {
-            width: 10px; height: 10px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        .profile-list li span { color: var(--text-dim); font-size: 0.9rem; }
-        .profile-list li strong { color: var(--text); font-weight: 600; }
-
-        /* ══════════════════════════════════════
-           WHY US — VALUE PROPS
-           ══════════════════════════════════════ */
-        .value-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1px;
-            background: var(--border);
-            border-radius: 20px;
-            overflow: hidden;
-        }
-
-        .value-cell {
-            background: var(--card);
-            padding: 2.5rem 2rem;
-            transition: background 0.3s;
-        }
-
-        .value-cell:hover { background: var(--card-hover); }
-
-        .value-icon {
-            width: 44px; height: 44px;
-            border-radius: 12px;
-            background: var(--cyan-glow);
-            border: 1px solid rgba(0, 229, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .value-cell h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 0.6rem;
-        }
-
-        .value-cell p { color: var(--text-dim); font-size: 0.85rem; line-height: 1.7; }
-
-        /* ══════════════════════════════════════
-           PARTNERSHIP FORMATS
-           ══════════════════════════════════════ */
-        .formats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .format-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            transition: all 0.35s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .format-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--cyan), var(--purple));
-            opacity: 0;
-            transition: opacity 0.35s;
-        }
-
-        .format-card:hover { border-color: rgba(0, 229, 255, 0.2); transform: translateY(-3px); }
-        .format-card:hover::before { opacity: 1; }
-
-        .format-label {
-            font-size: 0.6rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--cyan);
-            margin-bottom: 0.85rem;
-        }
-
-        .format-card h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 600;
-            margin-bottom: 0.65rem;
-        }
-
-        .format-card p { color: var(--text-dim); font-size: 0.88rem; line-height: 1.75; flex: 1; }
-
-        .format-ideal {
-            margin-top: 1.2rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            font-size: 0.78rem;
-            color: var(--text-dim);
-        }
-
-        .format-ideal strong { color: var(--green); }
-
-        /* ══════════════════════════════════════
-           CTA — FINAL CLOSE
-           ══════════════════════════════════════ */
-        .cta {
-            text-align: center;
-            padding: 8rem 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(ellipse 60% 50% at 50% 100%, rgba(0, 229, 255, 0.06), transparent 70%),
-                radial-gradient(ellipse 50% 40% at 30% 80%, rgba(167, 139, 250, 0.04), transparent 60%);
-        }
-
-        .cta-inner { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; }
-
-        .cta h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            margin-bottom: 1rem;
-            line-height: 1.15;
-        }
-
-        .cta p {
-            color: var(--text-dim);
-            font-size: 1.05rem;
-            line-height: 1.8;
-            margin-bottom: 2.5rem;
-        }
-
-        .cta-buttons { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 3rem; flex-wrap: wrap; }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.9rem 1.8rem;
-            font-weight: 600;
-            font-size: 0.95rem;
-            border-radius: 10px;
-            text-decoration: none;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn--primary {
-            background: var(--cyan);
-            color: var(--black);
-        }
-
-        .btn--primary:hover {
-            box-shadow: 0 0 32px rgba(0, 229, 255, 0.35);
-            transform: translateY(-2px);
-        }
-
-        .btn--ghost {
-            background: transparent;
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-
-        .btn--ghost:hover {
-            border-color: var(--cyan);
-            background: var(--cyan-glow);
-        }
-
-        .contact-row {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .contact-item {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .contact-item a { color: var(--text); text-decoration: none; transition: color 0.2s; }
-        .contact-item a:hover { color: var(--cyan); }
-
-        /* ══════════════════════════════════════
-           FOOTER
-           ══════════════════════════════════════ */
-        footer {
-            text-align: center;
-            padding: 2.5rem 2rem;
-            border-top: 1px solid var(--border);
-            font-size: 0.78rem;
-            color: var(--text-dim);
-        }
-
-        /* ══════════════════════════════════════
-           RESPONSIVE
-           ══════════════════════════════════════ */
-        @media (max-width: 768px) {
-            .split, .audience-grid { grid-template-columns: 1fr; }
-            .numbers-row { grid-template-columns: repeat(2, 1fr); }
-            .value-grid { grid-template-columns: 1fr; }
-            .flag-row { flex-wrap: wrap; }
-            .flag-cell { min-width: 45%; }
-            .hero-metrics { flex-direction: column; border-radius: 16px; }
-            .hero-metric { padding: 1.2rem; }
-            .contact-row { flex-direction: column; align-items: center; }
-        }
-    </style>
-</head>
-<body>
-
-<!-- NAV -->
-<nav>
-    <div class="nav-logo">MONEY <span class="gradient-text">RADAR</span></div>
-    <a href="https://calendly.com/greg-moneyradar/30min" class="nav-cta">Parlons-en →</a>
-</nav>
-
-<!-- ═══════════ HERO ═══════════ -->
-<section class="hero">
-    <div class="hero-inner">
-        <div class="hero-pill"><span class="dot"></span> Media Kit 2026</div>
-        <h1>Votre marque fintech<br>mérite une <span class="gradient-text">audience<br>qui investit.</span></h1>
-        <p class="hero-sub">
-            Money Radar est le <strong>premier média finance & crypto en Europe francophone</strong>.
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { motion } from "motion/react";
+import { 
+  Youtube, 
+  Globe, 
+  Mail, 
+  Twitter, 
+  Instagram, 
+  Smartphone, 
+  Target, 
+  Handshake, 
+  TrendingUp, 
+  Lightbulb, 
+  ArrowRight,
+  ExternalLink,
+  MessageCircle,
+  Phone
+} from "lucide-react";
+
+const ECOSYSTEM_DATA = [
+  {
+    title: "MoneyRadar",
+    tag: "YouTube — Chaîne principale",
+    tagType: "yt",
+    description: "La chaîne phare. Économie, géopolitique, investissement et finance personnelle. Chaque vidéo guide vers des décisions financières éclairées.",
+    url: "https://www.youtube.com/@MoneyRadar_FR",
+  },
+  {
+    title: "MoneyRadar Crypto",
+    tag: "YouTube — Crypto",
+    tagType: "yt",
+    description: "DeFi, NFT, analyse de projets, tutos blockchain. L'entrée idéale pour les marques crypto visant un public francophone éduqué.",
+    url: "https://www.youtube.com/@MoneyRadarCrypto",
+  },
+  {
+    title: "MoneyRadar Avis",
+    tag: "YouTube — Reviews",
+    tagType: "yt",
+    description: "Tests détaillés de plateformes financières. Le format parfait pour générer confiance et inscriptions qualifiées.",
+    url: "https://www.youtube.com/@MoneyRadarAvis",
+  },
+  {
+    title: "FutureRadar",
+    tag: "YouTube — Tech & IA",
+    tagType: "yt",
+    description: "IA, robotique, biotech, espace. Pour les marques tech-forward qui veulent associer leur image à l'innovation.",
+    url: "https://www.youtube.com/@FutureRadar_FR",
+  },
+  {
+    title: "moneyradar.org",
+    tag: "🌐 SEO",
+    tagType: "web",
+    description: "Guides d'investissement, comparatifs SEO-optimisés. Du trafic organique qualifié qui travaille pour votre marque 24h/24.",
+    url: "https://moneyradar.org",
+  },
+  {
+    title: "3 Newsletters Substack",
+    tag: "📨 Newsletter",
+    tagType: "news",
+    description: "Finance, Crypto, Tech. Top 5 en France dans la niche Finance. Un accès direct à la boîte mail de votre cible idéale.",
+    url: "https://moneyradar.substack.com",
+  },
+  {
+    title: "X / Twitter",
+    tag: "𝕏 Twitter",
+    tagType: "x",
+    description: "3 comptes actifs. Veille de marché en temps réel, threads viraux. Amplification garantie de chaque campagne.",
+    url: "https://twitter.com/MoneyRadar_FR",
+  },
+  {
+    title: "Instagram · TikTok · Threads",
+    tag: "📱 Social",
+    tagType: "social",
+    description: "Formats courts, reels, stories. Couverture maximale sur tous les points de contact.",
+    url: "https://www.instagram.com/moneyradar_fr/",
+  },
+  {
+    title: "Et bien plus en préparation !",
+    tag: "À venir",
+    tagType: "future",
+    description: "De nouveaux canaux et formats arrivent prochainement pour renforcer notre présence média.",
+    url: "https://www.youtube.com/@MoneyRadar/videos",
+  }
+];
+
+const TAG_STYLES: Record<string, string> = {
+  yt: "bg-red-500/10 text-red-500",
+  web: "bg-brand-cyan/10 text-brand-cyan",
+  news: "bg-brand-orange/10 text-brand-orange",
+  x: "bg-white/10 text-gray-300",
+  social: "bg-brand-purple/10 text-brand-purple",
+  future: "bg-brand-cyan/10 text-brand-cyan",
+};
+
+const PARTNERS = [
+  { name: "XTB", logoUrl: "https://mid-east.info/wp-content/uploads/2021/10/xtb-online-trading.png" },
+  { name: "Gold Avenue", logoUrl: "https://ac-landing-pages-user-uploads-production.s3.amazonaws.com/0000088427/3fa4e345-de4d-4115-9fae-a8a80cd89495.png" },
+  { name: "Fundora", logoUrl: "https://cdn.prod.website-files.com/698c5c937f84f8b56aecc794/698d9b35fbd536760bf84b42_Vector-fundora.svg" },
+  { name: "Greengot", logoUrl: "https://cdn.cmsfly.com/66d765cf01410900120e84bb/images/GGlogowhite1-U-XCI.png" },
+  { name: "Revolut", logoUrl: "https://i.namu.wiki/i/2UDoOjaVwPxn9ACR-6Wey1p-J8UiwOb11qDjVGRmw9MNu2FEAulDpXFp87sZ-Y1vTDKFf7OVJ1QUcJ2ABiERHw.webp" },
+  { name: "Revolut Business", logoUrl: "https://images.ctfassets.net/8y4on51kf6pi/1de4ea1b-feb8-406f-868e-c2c0513d246c/93675665f9d0f1d31614ea89f12fe0d2/Revolut-Horizontal-White.svg?fm=png&w=1200&h=630&fit=pad&q=100&bg=rgb:000000" },
+  { name: "Trade Republic", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSvZMrlWjd1K23UJ-bbSEXqyEwP2_bmj8xBw&s" },
+  { name: "Plaud", logoUrl: "https://www.nutsaboutmoney.com/cdn-cgi/image/format=avif,quality=90/https://cdn.prod.website-files.com/5efd08d11ce84361c2679ce1/691c3a6c800af23348e993a6_logo-plaud-rev.svg" },
+  { name: "Ledger", logoUrl: "https://pbs.twimg.com/card_img/2036607774105214977/P0C1kRU7?format=png&name=orig" },
+  { name: "Coinbase", logoUrl: "https://cdn.freebiesupply.com/logos/large/2x/coinbase-logo-black-and-white.png" },
+  { name: "Binance", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Binance_logo.svg/960px-Binance_logo.svg.png" },
+  { name: "Incogni", logoUrl: "https://upload.wikimedia.org/wikipedia/commons/f/f8/Incogni.png" },
+  { name: "Cyberghost VPN", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_fsu2z5x2yVFP7yWGPBdbQIfXJ0KlUMq_iQ&s" },
+  { name: "Deblock", logoUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrGeXNZnArlMC4GLZLM1LAmNkF4jFg9R0JrQ&sg" },
+  { name: "Start Engine", logoUrl: "https://miro.medium.com/1*giKTobIQVpho1WJkDXRUqA.jpeg" }
+];
+
+const INTERNATIONAL_DATA = [
+  { flag: "🇫🇷", name: "MoneyRadar", region: "France", url: "https://www.youtube.com/@MoneyRadar_FR" },
+  { flag: "🇩🇪", name: "GeldNavigator", region: "Allemagne", url: "https://www.youtube.com/@GeldNavigator" },
+  { flag: "🇬🇧", name: "MoneyNavigator", region: "International", url: "https://www.youtube.com/@MoneyNavigator_EN" },
+  { flag: "🇪🇸", name: "NaviDineraria", region: "Espagne", url: "https://www.youtube.com/@NaviDineraria" },
+  { flag: "🇧🇷", name: "Navegador", region: "Portugal / Brésil", url: "https://www.youtube.com/@NavegadorFinanceiro" },
+  { flag: "🇺🇸", name: "US Channel", region: "Coming soon", url: "#" }
+];
+
+export default function App() {
+  return (
+    <div className="min-h-screen font-sans">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 px-8 py-5 flex justify-between items-center bg-brand-black/70 backdrop-blur-2xl border-b border-white/5">
+        <div className="font-display font-bold text-lg tracking-tight">
+          MONEY <span className="gradient-text">RADAR</span>
+        </div>
+        <a 
+          href="https://calendly.com/greg-moneyradar/30min" 
+          className="inline-flex items-center gap-2 px-6 py-2.5 bg-brand-cyan text-brand-black font-semibold text-sm rounded-lg transition-all hover:shadow-[0_0_24px_rgba(0,229,255,0.4)] hover:-translate-y-0.5"
+        >
+          Parlons-en <ArrowRight size={16} />
+        </a>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center text-center px-8 pt-32 pb-24 overflow-hidden">
+        {/* Animated Background */}
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_60%_at_20%_10%,rgba(0,229,255,0.07)_0%,transparent_60%),radial-gradient(ellipse_60%_50%_at_80%_70%,rgba(167,139,250,0.06)_0%,transparent_60%),radial-gradient(ellipse_40%_40%_at_50%_50%,rgba(0,255,136,0.03)_0%,transparent_50%)] animate-mesh" />
+        <div className="absolute inset-0 -z-10 hero-grid-overlay" />
+
+        <div className="relative z-10 max-w-4xl">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-brand-cyan/20 bg-brand-cyan/5 text-[0.78rem] font-medium tracking-[0.08em] uppercase text-brand-cyan mb-10"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-cyan shadow-[0_0_8px_var(--color-brand-cyan)] animate-pulse" />
+            Media Kit 2026
+          </motion.div>
+
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="font-display text-3xl md:text-4xl lg:text-6xl font-extrabold leading-[1.08] tracking-tightest mb-7"
+          >
+            La plus grande <br />communauté  <span className="gradient-text"> d'investisseurs <br />en France et au-delà.</span>
+          </motion.h1>
+
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-lg md:text-xl text-brand-text-dim max-w-2xl mx-auto mb-12 leading-relaxed"
+          >
+            Money Radar est le <strong className="text-brand-text font-semibold">premier média finance & crypto en Europe francophone</strong>.
             Nous ne faisons pas de la visibilité, nous créons de la confiance
-            entre votre marque et une communauté de 600K+ investisseurs actifs.
-        </p>
-        <div class="hero-metrics">
-            <div class="hero-metric">
-                <div class="hero-metric-num">4,2M+</div>
-                <div class="hero-metric-label">Vues / 90 jours</div>
-            </div>
-            <div class="hero-metric">
-                <div class="hero-metric-num">8+</div>
-                <div class="hero-metric-label">Chaînes YouTube</div>
-            </div>
-            <div class="hero-metric">
-                <div class="hero-metric-num">5</div>
-                <div class="hero-metric-label">Langues</div>
-            </div>
-            <div class="hero-metric">
-                <div class="hero-metric-num">90%</div>
-                <div class="hero-metric-label">Investisseurs actifs</div>
-            </div>
+            entre votre marque et une commnunauté de plus de 600 000 investisseurs actifs.
+          </motion.p>
+
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.3 }}
+            className="flex flex-col md:flex-row justify-center gap-[1px] bg-brand-border rounded-2xl overflow-hidden max-w-2xl mx-auto"
+          >
+            {[
+              { num: "4,2M+", label: "Vues / 90 jours" },
+              { num: "8+", label: "Chaînes YouTube" },
+              { num: "5", label: "Langues" },
+              { num: "90%", label: "Investisseurs actifs" }
+            ].map((m, i) => (
+              <div key={i} className="flex-1 p-6 bg-brand-card text-center">
+                <div className="font-display text-3xl font-bold text-brand-cyan">{m.num}</div>
+                <div className="text-[0.7rem] text-brand-text-dim uppercase tracking-widest mt-1">{m.label}</div>
+              </div>
+            ))}
+          </motion.div>
         </div>
-    </div>
-</section>
+      </section>
 
-<!-- ═══════════ TICKER ═══════════ -->
-<div class="ticker">
-    <div class="ticker-track">
-        <div class="ticker-item">YouTube Finance <span>4,2M vues/trim.</span></div>
-        <div class="ticker-item">Crypto <span>DeFi · NFT · Blockchain</span></div>
-        <div class="ticker-item">Newsletter <span>Dizaines de milliers d'abonnés</span></div>
-        <div class="ticker-item">International <span>FR · DE · EN · ES · PT</span></div>
-        <div class="ticker-item">Audience <span>90% investisseurs actifs</span></div>
-        <div class="ticker-item">SEO <span>moneyradar.org</span></div>
-        <div class="ticker-item">Watch time <span>449K heures/trim.</span></div>
-        <div class="ticker-item">Croissance <span>+21K abonnés/trim.</span></div>
-        <!-- duplicate for infinite scroll -->
-        <div class="ticker-item">YouTube Finance <span>4,2M vues/trim.</span></div>
-        <div class="ticker-item">Crypto <span>DeFi · NFT · Blockchain</span></div>
-        <div class="ticker-item">Newsletter <span>Dizaines de milliers d'abonnés</span></div>
-        <div class="ticker-item">International <span>FR · DE · EN · ES · PT</span></div>
-        <div class="ticker-item">Audience <span>90% investisseurs actifs</span></div>
-        <div class="ticker-item">SEO <span>moneyradar.org</span></div>
-        <div class="ticker-item">Watch time <span>449K heures/trim.</span></div>
-        <div class="ticker-item">Croissance <span>+21K abonnés/trim.</span></div>
-    </div>
-</div>
-
-<!-- ═══════════ PROBLEM / SOLUTION ═══════════ -->
-<section class="section section--dark">
-    <div class="container">
-        <div class="section-eyebrow">Pourquoi Money Radar</div>
-        <h2 class="section-h2">Le problème que nous résolvons<br>pour les marques finance.</h2>
-        <p class="section-sub">Toucher des investisseurs éduqués, engagés, et <strong>prêts à agir</strong>. Pas des spectateurs passifs. Des décideurs.</p>
-
-        <div class="split">
-            <div class="split-card split-card--problem">
-                <h3>⚠ Le problème</h3>
-                <p>Les marques fintech dépensent des fortunes en acquisition payante auprès d'audiences froides. Le taux de conversion est faible, la confiance est absente, et le coût par client qualifié explose. Les influenceurs généralistes n'ont ni la crédibilité ni l'audience pour porter un message financier complexe.</p>
+      {/* Ticker */}
+      <div className="py-8 border-y border-brand-border overflow-hidden relative bg-brand-black">
+        <div className="flex gap-12 animate-scroll whitespace-nowrap w-max">
+          {[
+            "YouTube Finance 4,2M vues/trim.",
+            "Crypto DeFi · NFT · Blockchain",
+            "Newsletter Dizaines de milliers d'abonnés",
+            "International FR · DE · EN · ES · PT",
+            "Audience 90% investisseurs actifs",
+            "SEO moneyradar.org",
+            "Watch time 449K heures/trim.",
+            "Croissance +21K abonnés/trim."
+          ].map((text, i) => (
+            <div key={i} className="font-display text-sm font-medium text-brand-text-dim flex items-center gap-2.5">
+              {text.split(' ').map((word, j) => (
+                <span key={j} className={word.match(/\d/) ? "text-brand-cyan font-bold text-lg" : ""}>{word} </span>
+              ))}
             </div>
-            <div class="split-card split-card--solution">
-                <h3>✦ Notre réponse</h3>
-                <p>Money Radar a bâti une communauté de passionnés de finance, crypto et investissement. Notre audience ne scrolle pas — elle étudie, compare, et passe à l'action. Quand nous recommandons une plateforme, nos viewers ouvrent un compte. C'est la puissance d'un média de confiance dans une verticale où la confiance est tout.</p>
+          ))}
+          {/* Duplicate for infinite scroll */}
+          {[
+            "YouTube Finance 4,2M vues/trim.",
+            "Crypto DeFi · NFT · Blockchain",
+            "Newsletter Dizaines de milliers d'abonnés",
+            "International FR · DE · EN · ES · PT",
+            "Audience 90% investisseurs actifs",
+            "SEO moneyradar.org",
+            "Watch time 449K heures/trim.",
+            "Croissance +21K abonnés/trim."
+          ].map((text, i) => (
+            <div key={i + 100} className="font-display text-sm font-medium text-brand-text-dim flex items-center gap-2.5">
+              {text.split(' ').map((word, j) => (
+                <span key={j} className={word.match(/\d/) ? "text-brand-cyan font-bold text-lg" : ""}>{word} </span>
+              ))}
             </div>
+          ))}
         </div>
-    </div>
-</section>
+      </div>
 
-<!-- ═══════════ ECOSYSTEM ═══════════ -->
-<section class="section section--glow">
-    <div class="container">
-        <div class="section-eyebrow">Notre écosystème</div>
-        <h2 class="section-h2">Un réseau média multi-canal,<br>pensé pour la <span class="gradient-text">finance.</span></h2>
-        <p class="section-sub">Chaque canal a sa mission. Ensemble, ils forment un tunnel <strong>découverte → éducation → conversion</strong> pour votre marque.</p>
+      {/* Ecosystem Section */}
+      <section id="ecosystem" className="py-28 px-8 bg-brand-black relative">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(0,229,255,0.04)_0%,transparent_70%)]" />
+        <div className="max-w-6xl mx-auto">
+          <div className="text-brand-cyan text-[0.7rem] font-bold uppercase tracking-[0.2em] mb-4">Notre écosystème</div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">Un réseau média 360 multi-canal,<br />pensé pour la <span className="gradient-text">finance.</span></h2>
+          <p className="text-lg text-brand-text-dim max-w-xl mb-14 leading-relaxed">Chaque canal a sa mission. Ensemble, ils forment un funnel <strong className="text-brand-text">découverte → éducation → conversion</strong> pour votre marque.</p>
 
-        <div class="eco-grid">
-            <div class="eco-cell">
-                <a href="https://www.youtube.com/@MoneyRadar/videos" class="main-link" target="_blank"></a>
-                <div class="eco-tag eco-tag--yt">▶ YouTube — Chaîne principale</div>
-                <h3>MoneyRadar</h3>
-                <div class="eco-cell">
-               
-                <p>La chaîne phare. Économie, investissement, finance personnelle. Chaque vidéo guide vers des décisions financières éclairées.</p>
-                <div class="eco-nums">
-                    <div class="eco-num"><strong>4,2M</strong><small>Vues / 90j</small></div>
-                    <div class="eco-num"><strong>+21K</strong><small>Abonnés / 90j</small></div>
-                    <div class="eco-num"><strong>449K h</strong><small>Watch time</small></div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-brand-border rounded-3xl overflow-hidden border border-brand-border">
+            {ECOSYSTEM_DATA.map((item, i) => (
+              <motion.a 
+                key={i}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ backgroundColor: "var(--color-brand-card-hover)" }}
+                className="group p-8 bg-brand-card transition-colors relative flex flex-col"
+              >
+                <div className="absolute top-6 right-6 opacity-0 group-hover:opacity-40 transition-opacity">
+                  <ExternalLink size={18} className="text-brand-cyan" />
                 </div>
-            </div>
-            <div class="eco-cell">
-                <div class="eco-tag eco-tag--yt">▶ YouTube — Crypto</div>
-                <h3>MoneyRadar Crypto</h3>
-                <p>DeFi, NFT, analyse de projets, tutos blockchain. L'entrée idéale pour les marques crypto visant un public francophone éduqué.</p>
-            </div>
-            <div class="eco-cell">
-                <div class="eco-tag eco-tag--yt">▶ YouTube — Reviews</div>
-                <h3>MoneyRadar Avis</h3>
-                <p>Tests détaillés de plateformes financières. Le format parfait pour générer confiance et inscriptions qualifiées.</p>
-            </div>
-            <div class="eco-cell">
-                <div class="eco-tag eco-tag--yt">▶ YouTube — Tech & IA</div>
-                <h3>FutureRadar</h3>
-                <p>IA, robotique, biotech, espace. Pour les marques tech-forward qui veulent associer leur image à l'innovation.</p>
-            </div>
-            <div class="eco-cell">
-                <div class="eco-tag eco-tag--web">🌐 SEO</div>
-                <h3>moneyradar.org</h3>
-                <p>Guides d'investissement, comparatifs SEO-optimisés. Du trafic organique qualifié qui travaille pour votre marque 24h/24.</p>
-            </div>
-            <div class="eco-cell">
-                <div class="eco-tag eco-tag--news">📨 Newsletter</div>
-                <h3>3 Newsletters Substack</h3>
-                <p>Finance, Crypto, Tech. Des dizaines de milliers d'abonnés. Un accès direct à la boîte mail de votre cible idéale.</p>
-            </div>
-            <div class="eco-cell">
-                <div class="eco-tag eco-tag--x">𝕏 Twitter</div>
-                <h3>X / Twitter</h3>
-                <p>3 comptes actifs. Veille de marché en temps réel, threads viraux. Amplification garantie de chaque campagne.</p>
-            </div>
-            <div class="eco-cell">
-                <div class="eco-tag eco-tag--social">📱 Social</div>
-                <h3>Instagram · TikTok · Threads</h3>
-                <p>Formats courts, reels, stories. Couverture maximale sur tous les points de contact.</p>
-            </div>
+                <div className={`inline-block px-2.5 py-1 rounded-md text-[0.65rem] font-bold uppercase tracking-widest mb-3.5 w-fit ${TAG_STYLES[item.tagType]}`}>
+                  {item.tag}
+                </div>
+                <h3 className="font-display text-lg font-semibold mb-2 group-hover:text-brand-cyan transition-colors">{item.title}</h3>
+                <p className="text-brand-text-dim text-[0.88rem] leading-relaxed mb-4 flex-grow">{item.description}</p>
+              </motion.a>
+            ))}
+          </div>
         </div>
+      </section>
+
+      {/* International Section */}
+      <section className="py-28 px-8 bg-brand-dark">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-brand-cyan text-[0.7rem] font-bold uppercase tracking-[0.2em] mb-4">Expansion internationale</div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">Votre campagne,<br />dans <span className="gradient-text-green">5 langues.</span></h2>
+          <p className="text-lg text-brand-text-dim max-w-xl mb-14 leading-relaxed">Nos chaînes de review internationales vous permettent de lancer des campagnes multi-marchés depuis <strong className="text-brand-text">un seul partenariat</strong>.</p>
+
+          <div className="flex flex-wrap gap-[1px] bg-brand-border rounded-2xl overflow-hidden border border-brand-border">
+            {INTERNATIONAL_DATA.map((f, i) => (
+              <motion.a 
+                key={i} 
+                href={f.url}
+                target={f.url !== "#" ? "_blank" : undefined}
+                rel={f.url !== "#" ? "noopener noreferrer" : undefined}
+                whileHover={{ backgroundColor: "var(--color-brand-card-hover)" }}
+                className="flex-1 min-w-[160px] p-8 bg-brand-card text-center transition-colors group relative"
+              >
+                {f.url !== "#" && (
+                  <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-40 transition-opacity">
+                    <ExternalLink size={14} className="text-brand-cyan" />
+                  </div>
+                )}
+                <span className="text-4xl mb-3 block">{f.flag}</span>
+                <h4 className="font-display text-sm font-semibold mb-0.5 group-hover:text-brand-cyan transition-colors">{f.name}</h4>
+                <span className="text-[0.72rem] text-brand-text-dim">{f.region}</span>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Audience Section */}
+      <section className="py-28 px-8 bg-brand-black">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-brand-cyan text-[0.7rem] font-bold uppercase tracking-[0.2em] mb-4">Notre audience</div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight text-center md:text-left">Pas des spectateurs.<br /><span className="gradient-text">Des investisseurs.</span></h2>
+          <p className="text-lg text-brand-text-dim max-w-xl mb-14 leading-relaxed text-center md:text-left"><strong className="text-brand-text">90% de notre audience investit activement</strong> en crypto et en bourse. C'est l'audience dont votre marque rêve.</p>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-brand-card border border-brand-border rounded-3xl p-10">
+              <h3 className="font-display font-semibold text-lg mb-8 text-brand-text-dim">Répartition par âge</h3>
+              {[
+                { label: "18–24 ans", pct: "3,3%", width: "11%", color: "var(--color-brand-text-dim)" },
+                { label: "25–34 ans", pct: "22,2%", width: "72%", color: "var(--color-brand-purple)" },
+                { label: "35–44 ans", pct: "31,0%", width: "100%", color: "var(--color-brand-cyan)" },
+                { label: "45–54 ans", pct: "23,7%", width: "76%", color: "var(--color-brand-cyan-soft)" },
+                { label: "55–64 ans", pct: "13,2%", width: "43%", color: "var(--color-brand-orange)" },
+                { label: "65+ ans", pct: "6,7%", width: "22%", color: "var(--color-brand-pink)" }
+              ].map((bar, i) => (
+                <div key={i} className="mb-5">
+                  <div className="flex justify-between text-[0.82rem] mb-1.5">
+                    <span>{bar.label}</span>
+                    <span className="text-brand-text-dim tabular-nums">{bar.pct}</span>
+                  </div>
+                  <div className="h-1 bg-white/5 rounded-full overflow-hidden">
+                    <motion.div 
+                      initial={{ width: 0 }}
+                      whileInView={{ width: bar.width }}
+                      transition={{ duration: 1, ease: "easeOut" }}
+                      className="h-full rounded-full" 
+                      style={{ backgroundColor: bar.color }} 
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="bg-brand-card border border-brand-border rounded-3xl p-10">
+              <h3 className="font-display font-semibold text-lg mb-8 text-brand-text-dim">Profil type</h3>
+              <ul className="space-y-5">
+                {[
+                  { color: "brand-cyan", text: "<strong>93,9% hommes</strong> — Décideurs financiers" },
+                  { color: "brand-green", text: "<strong>27% entrepreneurs</strong> — Chefs d'entreprise & indépendants" },
+                  { color: "brand-purple", text: "<strong>57% salariés</strong> — Cadres & employés actifs" },
+                  { color: "brand-orange", text: "<strong>90% investisseurs</strong> — Crypto & actions en portefeuille" },
+                  { color: "brand-pink", text: "<strong>25-54 ans</strong> — Cœur de cible (76,9% de l'audience)" },
+                  { color: "brand-text-dim", text: "<strong>16% autres</strong> — Étudiants, retraités" }
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-4">
+                    <div className={`w-2.5 h-2.5 rounded-full shrink-0 bg-${item.color}`} />
+                    <span className="text-brand-text-dim text-[0.9rem]" dangerouslySetInnerHTML={{ __html: item.text }} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Us Section */}
+      <section className="py-28 px-8 bg-brand-black text-center">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-brand-cyan text-[0.7rem] font-bold uppercase tracking-[0.2em] mb-4">Notre différence</div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">Pourquoi les marques fintech<br />choisissent <span className="gradient-text">Money Radar.</span></h2>
+          <p className="text-lg text-brand-text-dim max-w-xl mx-auto mb-14 leading-relaxed">Nous ne vendons pas de la pub. Nous créons des <strong className="text-brand-text">ponts de confiance</strong> entre votre service et des gens prêts à l'utiliser.</p>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-brand-border rounded-3xl overflow-hidden border border-brand-border">
+            {[
+              { icon: <Target size={20} />, title: "Audience ultra-qualifiée", desc: "90% d'investisseurs actifs. Pas de dilution. Chaque vue est un prospect qui comprend déjà votre langage." },
+              { icon: <Handshake size={20} />, title: "Confiance éditoriale", desc: "Des années de contenu éducatif ont forgé un lien de confiance rare. Quand Money Radar parle, la communauté écoute et agit." },
+              { icon: <Globe size={20} />, title: "Portée internationale", desc: "Un partenariat, 5 langues. France, Allemagne, Espagne, Portugal, monde anglophone. Scalez sans multiplier les contacts." },
+              { icon: <TrendingUp size={20} />, title: "Formats sur-mesure", desc: "De l'intégration vidéo au contenu dédié, chaque format est conçu pour maximiser votre ROI et vos inscriptions." },
+              { icon: <Smartphone size={20} />, title: "SEO qui travaille 24/7", desc: "Nos articles sur moneyradar.org génèrent du trafic qualifié en continu, longtemps après la publication." },
+              { icon: <Lightbulb size={20} />, title: "Multi-canal natif", desc: "YouTube, newsletters, X, Telegram, SEO — votre message touche votre cible où qu'elle se trouve." }
+            ].map((item, i) => (
+              <div key={i} className="p-10 bg-brand-card hover:bg-brand-card-hover transition-colors text-left">
+                <div className="w-11 h-11 rounded-xl bg-brand-cyan/10 border border-brand-cyan/10 flex items-center justify-center text-brand-cyan mb-5">
+                  {item.icon}
+                </div>
+                <h3 className="font-display text-base font-semibold mb-2.5">{item.title}</h3>
+                <p className="text-brand-text-dim text-[0.85rem] leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Partners Section */}
+      <section className="py-24 px-8 bg-brand-black border-y border-brand-border relative overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none bg-[radial-gradient(circle_at_center,var(--color-brand-cyan)_0%,transparent_70%)]" />
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="text-brand-cyan text-[0.7rem] font-bold uppercase tracking-[0.2em] mb-4">Ils nous font confiance</div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight">Nos partenaires de confiance</h2>
+          </div>
+          
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-8 gap-y-16 items-center">
+            {PARTNERS.map((partner, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 0.5, y: 0 }}
+                viewport={{ once: true }}
+                whileHover={{ opacity: 1, scale: 1.05 }}
+                transition={{ duration: 0.4 }}
+                className="flex items-center justify-center transition-all duration-500"
+              >
+                {partner.logoUrl ? (
+                  <div className={`w-full h-12 md:h-16 flex items-center justify-center ${(partner.name === "Revolut Business" || partner.name === "Deblock" || partner.name === "XTB") ? "p-0" : "p-2"}`}>
+                    <img 
+                      src={partner.logoUrl} 
+                      alt={partner.name} 
+                      className={`max-h-full max-w-full object-contain ${(partner.name === "Incogni" || partner.name === "Fundora") ? "brightness-0 invert" : ""} ${(partner.name === "Revolut Business" || partner.name === "Deblock" || partner.name === "XTB") ? "scale-125" : ""}`}
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full h-12 md:h-16 flex items-center justify-center p-2">
+                    <div className="font-display text-2xl md:text-3xl font-black tracking-tighter text-brand-text/60 hover:text-brand-cyan transition-colors truncate">
+                      {partner.name}
+                    </div>
+                  </div>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Formats Section */}
+      <section className="py-28 px-8 bg-brand-dark">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-brand-cyan text-[0.7rem] font-bold uppercase tracking-[0.2em] mb-4">Formats de partenariat</div>
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">Choisissez comment faire<br /><span className="gradient-text-green">briller votre marque.</span></h2>
+          <p className="text-lg text-brand-text-dim max-w-xl mb-14 leading-relaxed">Chaque format a été testé et optimisé pour <strong className="text-brand-text">maximiser l'impact</strong> auprès d'une audience financière exigeante.</p>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { label: "Youtube", title: "Intégration Vidéo", desc: "Segment promotionnel de 60 à 90 secondes intégré en introduction de vidéo. Votre marque bénéficie d'un message intégré au coeur de nos vidéos.", ideal: "Notoriété + premiers signups" },
+              { label: "Youtube", title: "Vidéo Dédiée", desc: "Une vidéo entièrement consacrée à votre produit. Test approfondi, démonstration, tutoriel, le format qui génère le plus de conversions.", ideal: "Conversions massives + éducation produit" },
+              { label: "SEO", title: "Article Web", desc: "Contenu SEO optimisé sur moneyradar.org. Votre marque apparaît dans les résultats de recherche et attire du trafic qualifié pendant des mois.", ideal: "Trafic long terme + autorité de marque" },
+              { label: "Multi-plateforme", title: "Pack Social Media", desc: "Publication sponsorisée sur l'ensemble de nos réseaux : X, Instagram, TikTok, Threads, Facebook. Couverture maximale en une seule activation.", ideal: "Visibilité omni-canal" },
+              { label: "Substack", title: "Intégration Newsletter", desc: "Accès direct à la boîte mail de plus de 50 000 investisseurs. Slot 1 en tête de newsletter et slot 2 en milieu de newsletter", ideal: "Engagement direct + rappel de marque" },
+              { label: "Substack", title: "Newsletter Dédiée", desc: "Une édition spéciale de notre newsletter entièrement consacrée à votre marque. Un format long, éducatif et exclusif envoyé directement à nos abonnés les plus engagés.", ideal: "Lancement de produit + Éducation approfondie" }
+            ].map((f, i) => (
+              <div key={i} className="group bg-brand-card border border-brand-border rounded-3xl p-8 flex flex-col transition-all hover:border-brand-cyan/20 hover:-translate-y-1 relative overflow-hidden">
+                <div className="absolute top-0 left-0 right-0 h-0.5 bg-linear-to-r from-brand-cyan to-brand-purple opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="text-[0.6rem] font-bold uppercase tracking-widest text-brand-cyan mb-3.5">{f.label}</div>
+                <h3 className="font-display text-lg font-semibold mb-2.5">{f.title}</h3>
+                <p className="text-brand-text-dim text-[0.88rem] leading-relaxed mb-5 flex-grow">{f.desc}</p>
+                <div className="mt-5 pt-4 border-t border-brand-border text-[0.78rem] text-brand-text-dim">
+                  <strong>Idéal pour :</strong> {f.ideal}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="py-32 px-8 bg-brand-black text-center relative overflow-hidden">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_100%,rgba(0,229,255,0.06),transparent_70%),radial-gradient(ellipse_50%_40%_at_30%_80%,rgba(167,139,250,0.04),transparent_60%)]" />
+        
+        <div className="max-w-2xl mx-auto relative z-10">
+          <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 leading-tight">Prêt à faire briller<br />votre marque <span className="gradient-text">fintech</span> ?</h2>
+          <p className="text-lg text-brand-text-dim mb-10 leading-relaxed">Discutons de votre prochaine campagne. Nous construisons des partenariats sur-mesure pour vous accompagner au mieux dans vos objectifs.</p>
+          
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
+            <a href="https://calendly.com/greg-moneyradar/30min" className="px-8 py-3.5 bg-brand-cyan text-brand-black font-bold text-base rounded-xl transition-all hover:shadow-[0_0_32px_rgba(0,229,255,0.35)] hover:-translate-y-0.5">
+              Parlons-en →
+            </a>
+            <a href="https://docs.google.com/spreadsheets/d/1s0FLuaXt_doSNFtCK_mhjqCRFmSpGO7weTCBkZx9wgM/edit?usp=sharing" className="px-8 py-3.5 bg-transparent text-brand-text border border-brand-border font-bold text-base rounded-xl transition-all hover:border-brand-cyan hover:bg-brand-cyan/5">
+              Voir la grille tarifaire
+            </a>
+          </div>
+
+          <div className="flex flex-col md:flex-row justify-center gap-8 text-sm text-brand-text-dim">
+            <div className="flex items-center justify-center gap-2">
+              <Mail size={16} /> <a href="mailto:greg@moneyradar.org" className="text-brand-text hover:text-brand-cyan transition-colors">greg@moneyradar.org</a>
+            </div>
+            <div className="flex items-center justify-center gap-2">
+              <Phone size={16} /> <a href="https://wa.me/821068529970" className="text-brand-text hover:text-brand-cyan transition-colors">+82 10 6852 9970</a>
+            </div>
+            <div className="flex items-center justify-center gap-2">
+              <MessageCircle size={16} /> <a href="https://t.me/MoneyRadar_FR" className="text-brand-text hover:text-brand-cyan transition-colors">@MoneyRadar_FR</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="py-10 px-8 border-t border-brand-border text-center text-[0.78rem] text-brand-text-dim bg-brand-black">
+        © 2026 Money Radar — Investissement · Économie · Finance · Crypto
+      </footer>
     </div>
-</section>
-
-<!-- ═══════════ INTERNATIONAL ═══════════ -->
-<section class="section section--dark">
-    <div class="container">
-        <div class="section-eyebrow">Expansion internationale</div>
-        <h2 class="section-h2">Votre campagne,<br>dans <span class="gradient-text-green">5 langues.</span></h2>
-        <p class="section-sub">Nos chaînes de review internationales vous permettent de lancer des campagnes multi-marchés depuis <strong>un seul partenariat</strong>.</p>
-
-        <div class="flag-row">
-            <div class="flag-cell"><span class="emoji">🇫🇷</span><h4>MoneyRadar</h4><span>France</span></div>
-            <div class="flag-cell"><span class="emoji">🇩🇪</span><h4>GeldNavigator</h4><span>Allemagne</span></div>
-            <div class="flag-cell"><span class="emoji">🇬🇧</span><h4>MoneyNavigator</h4><span>International</span></div>
-            <div class="flag-cell"><span class="emoji">🇪🇸</span><h4>NaviDineraria</h4><span>Espagne</span></div>
-            <div class="flag-cell"><span class="emoji">🇧🇷</span><h4>Navegador</h4><span>Portugal / Brésil</span></div>
-            <div class="flag-cell"><span class="emoji">🇺🇸</span><h4>US Channel</h4><span>Coming soon</span></div>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════ BIG NUMBERS ═══════════ -->
-<section class="section section--center">
-    <div class="container">
-        <div class="section-eyebrow">Notre portée</div>
-        <h2 class="section-h2">Des chiffres qui parlent.</h2>
-        <p class="section-sub">Performance mesurée sur les 90 derniers jours — chaîne principale uniquement.</p>
-
-        <div class="numbers-row">
-            <div class="number-cell">
-                <div class="number-big">4,2M</div>
-                <div class="number-label">Vues totales</div>
-            </div>
-            <div class="number-cell">
-                <div class="number-big">449K h</div>
-                <div class="number-label">Temps de visionnage</div>
-            </div>
-            <div class="number-cell">
-                <div class="number-big">+21K</div>
-                <div class="number-label">Nouveaux abonnés</div>
-            </div>
-            <div class="number-cell">
-                <div class="number-big">5</div>
-                <div class="number-label">Langues couvertes</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════ AUDIENCE ═══════════ -->
-<section class="section section--dark">
-    <div class="container">
-        <div class="section-eyebrow">Notre audience</div>
-        <h2 class="section-h2">Pas des spectateurs.<br><span class="gradient-text">Des investisseurs.</span></h2>
-        <p class="section-sub"><strong>90% de notre audience investit activement</strong> en crypto et en bourse. C'est l'audience dont votre marque rêve.</p>
-
-        <div class="audience-grid">
-            <div class="audience-card">
-                <h3>Répartition par âge</h3>
-                <div class="bar"><div class="bar-top"><span>35–44 ans</span><span class="pct">31,0%</span></div><div class="bar-track"><div class="bar-fill" style="width:100%; background: var(--cyan);"></div></div></div>
-                <div class="bar"><div class="bar-top"><span>45–54 ans</span><span class="pct">23,7%</span></div><div class="bar-track"><div class="bar-fill" style="width:76%; background: var(--cyan-soft);"></div></div></div>
-                <div class="bar"><div class="bar-top"><span>25–34 ans</span><span class="pct">22,2%</span></div><div class="bar-track"><div class="bar-fill" style="width:72%; background: var(--purple);"></div></div></div>
-                <div class="bar"><div class="bar-top"><span>55–64 ans</span><span class="pct">13,2%</span></div><div class="bar-track"><div class="bar-fill" style="width:43%; background: var(--orange);"></div></div></div>
-                <div class="bar"><div class="bar-top"><span>65+ ans</span><span class="pct">6,7%</span></div><div class="bar-track"><div class="bar-fill" style="width:22%; background: var(--pink);"></div></div></div>
-                <div class="bar"><div class="bar-top"><span>18–24 ans</span><span class="pct">3,3%</span></div><div class="bar-track"><div class="bar-fill" style="width:11%; background: var(--text-dim);"></div></div></div>
-            </div>
-            <div class="audience-card">
-                <h3>Profil type</h3>
-                <ul class="profile-list">
-                    <li><div class="profile-dot" style="background: var(--cyan);"></div><span><strong>93,9% hommes</strong> — Décideurs financiers</span></li>
-                    <li><div class="profile-dot" style="background: var(--green);"></div><span><strong>27% entrepreneurs</strong> — Chefs d'entreprise & indépendants</span></li>
-                    <li><div class="profile-dot" style="background: var(--purple);"></div><span><strong>57% salariés</strong> — Cadres & employés actifs</span></li>
-                    <li><div class="profile-dot" style="background: var(--orange);"></div><span><strong>90% investisseurs</strong> — Crypto & actions en portefeuille</span></li>
-                    <li><div class="profile-dot" style="background: var(--pink);"></div><span><strong>25-54 ans</strong> — Cœur de cible (76,9% de l'audience)</span></li>
-                    <li><div class="profile-dot" style="background: var(--text-dim);"></div><span><strong>16% autres</strong> — Étudiants, retraités</span></li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════ WHY US ═══════════ -->
-<section class="section section--glow section--center">
-    <div class="container">
-        <div class="section-eyebrow">Notre différence</div>
-        <h2 class="section-h2">Pourquoi les marques fintech<br>choisissent <span class="gradient-text">Money Radar.</span></h2>
-        <p class="section-sub">Nous ne vendons pas de la pub. Nous créons des <strong>ponts de confiance</strong> entre votre produit et des gens prêts à l'utiliser.</p>
-
-        <div class="value-grid">
-            <div class="value-cell">
-                <div class="value-icon">🎯</div>
-                <h3>Audience ultra-qualifiée</h3>
-                <p>90% d'investisseurs actifs. Pas de dilution. Chaque vue est un prospect qui comprend déjà votre langage.</p>
-            </div>
-            <div class="value-cell">
-                <div class="value-icon">🤝</div>
-                <h3>Confiance éditoriale</h3>
-                <p>Des années de contenu éducatif ont forgé un lien de confiance rare. Quand Money Radar parle, la communauté écoute et agit.</p>
-            </div>
-            <div class="value-cell">
-                <div class="value-icon">🌍</div>
-                <h3>Portée internationale</h3>
-                <p>Un partenariat, 5 langues. France, Allemagne, Espagne, Portugal, monde anglophone. Scalez sans multiplier les contacts.</p>
-            </div>
-            <div class="value-cell">
-                <div class="value-icon">📐</div>
-                <h3>Formats sur-mesure</h3>
-                <p>De l'intégration vidéo au contenu dédié, chaque format est conçu pour maximiser votre ROI et vos inscriptions.</p>
-            </div>
-            <div class="value-cell">
-                <div class="value-icon">📈</div>
-                <h3>SEO qui travaille 24/7</h3>
-                <p>Nos articles sur moneyradar.org génèrent du trafic qualifié en continu, longtemps après la publication.</p>
-            </div>
-            <div class="value-cell">
-                <div class="value-icon">💡</div>
-                <h3>Multi-canal natif</h3>
-                <p>YouTube, newsletters, X, Telegram, SEO — votre message touche votre cible où qu'elle se trouve.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════ FORMATS ═══════════ -->
-<section class="section section--dark">
-    <div class="container">
-        <div class="section-eyebrow">Formats de partenariat</div>
-        <h2 class="section-h2">Choisissez comment faire<br><span class="gradient-text-green">briller votre marque.</span></h2>
-        <p class="section-sub">Chaque format a été testé et optimisé pour <strong>maximiser l'impact</strong> auprès d'une audience financière exigeante.</p>
-
-        <div class="formats-grid">
-            <div class="format-card">
-                <div class="format-label">★ Populaire</div>
-                <h3>Intégration Vidéo</h3>
-                <p>Segment promotionnel de 60 à 90 secondes intégré en introduction de vidéo. Votre marque bénéficie de la crédibilité du contenu éditorial qui suit.</p>
-                <div class="format-ideal"><strong>Idéal pour :</strong> Notoriété + premiers signups</div>
-            </div>
-            <div class="format-card">
-                <div class="format-label">★★ Premium</div>
-                <h3>Vidéo Dédiée</h3>
-                <p>Une vidéo entièrement consacrée à votre produit. Test approfondi, démonstration, tutoriel — le format qui génère le plus de conversions.</p>
-                <div class="format-ideal"><strong>Idéal pour :</strong> Conversions massives + éducation produit</div>
-            </div>
-            <div class="format-card">
-                <div class="format-label">SEO</div>
-                <h3>Article Web</h3>
-                <p>Contenu SEO optimisé sur moneyradar.org. Votre marque apparaît dans les résultats de recherche et attire du trafic qualifié pendant des mois.</p>
-                <div class="format-ideal"><strong>Idéal pour :</strong> Trafic long terme + autorité de marque</div>
-            </div>
-            <div class="format-card">
-                <div class="format-label">Multi-plateforme</div>
-                <h3>Pack Social Media</h3>
-                <p>Publication sponsorisée sur l'ensemble de nos réseaux : X, Instagram, TikTok, Threads, Facebook. Couverture maximale en une seule activation.</p>
-                <div class="format-ideal"><strong>Idéal pour :</strong> Visibilité omni-canal</div>
-            </div>
-            <div class="format-card">
-                <div class="format-label">Direct</div>
-                <h3>Intégration Newsletter</h3>
-                <p>Paragraphe promotionnel en introduction de nos newsletters Substack. Accès direct à la boîte mail de dizaines de milliers d'investisseurs.</p>
-                <div class="format-ideal"><strong>Idéal pour :</strong> Engagement direct + rappel de marque</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ═══════════ CTA ═══════════ -->
-<section class="cta">
-    <div class="cta-inner">
-        <h2>Prêt à faire briller<br>votre marque <span class="gradient-text">fintech</span> ?</h2>
-        <p>Discutons de votre prochaine campagne. Nous construisons des partenariats sur-mesure qui génèrent des résultats mesurables.</p>
-        <div class="cta-buttons">
-            <a href="mailto:greg@moneyradar.org" class="btn btn--primary">Parlons-en →</a>
-            <a href="#" class="btn btn--ghost">Voir la grille tarifaire</a>
-        </div>
-        <div class="contact-row">
-            <div class="contact-item">✉️ <a href="mailto:greg@moneyradar.org">greg@moneyradar.org</a></div>
-            <div class="contact-item">📱 <a href="https://wa.me/821068529970">+82 10 6852 9970</a></div>
-            <div class="contact-item">✈️ <a href="https://t.me/MoneyRadar_FR">@MoneyRadar_FR</a></div>
-        </div>
-    </div>
-</section>
-
-<footer>© 2026 Money Radar — Investissement · Économie · Finance · Crypto</footer>
-
-</body>
-</html>
+  );
+}
