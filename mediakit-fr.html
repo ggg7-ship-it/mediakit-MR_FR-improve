@@ -1,0 +1,1238 @@
+<!-- MoneyRadar Media Kit 2026 — version FR -->
+<!-- Fragment autonome : a coller dans un bloc HTML personnalise (Gutenberg). Aucune dependance JS, aucun Tailwind. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ===== MONEYRADAR MEDIA KIT — FR (v1) ===== */
+/* Aucune police chargee : on herite de la pile du theme (identique au hub calculateurs). */
+
+.mrmk-fr.v1{
+  --mk-black:#050507;
+  --mk-dark:#0b0b0f;
+  --mk-card:#111116;
+  --mk-card-hover:#16161d;
+  --mk-border:#1e1e28;
+  --mk-fg:#f0f0f5;
+  --mk-dim:#8888a0;
+  --mk-cyan:#00e5ff;
+  --mk-cyan-soft:#22d3ee;
+  --mk-green:#00ff88;
+  --mk-purple:#a78bfa;
+  --mk-orange:#ff8c42;
+  --mk-pink:#ff5ea0;
+  --mk-red:#ef4444;
+  --mk-gray:#d1d5db;
+  --mk-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mk-display:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+
+  container-type:inline-size;
+  background:var(--mk-black);
+  color:var(--mk-fg);
+  font:400 16px/1.5 var(--mk-sans);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  width:100%;
+  margin:0;
+  padding:0;
+  overflow-x:clip;
+}
+
+/* --- Reset local (ne sort jamais du conteneur) --- */
+.mrmk-fr.v1,
+.mrmk-fr.v1 *,
+.mrmk-fr.v1 *::before,
+.mrmk-fr.v1 *::after{box-sizing:border-box}
+.mrmk-fr.v1 :where(p,h1,h2,h3,h4,figure,ul,ol,li){margin:0;padding:0}
+.mrmk-fr.v1 :where(h1,h2,h3,h4){color:var(--mk-fg);font-weight:700}
+.mrmk-fr.v1 :where(ul,ol){list-style:none}
+.mrmk-fr.v1 :where(img,svg){display:block;max-width:100%}
+.mrmk-fr.v1 :where(a){color:inherit;text-decoration:none}
+.mrmk-fr.v1 :where(a:hover){text-decoration:none}
+/* Preflight Tailwind : strong = bolder (700). Seul le lead du hero portait font-semibold. */
+.mrmk-fr.v1 :where(strong){font-weight:bolder}
+
+/* --- Animations --- */
+@keyframes mk-mesh-drift{
+  0%{transform:scale(1) translate(0,0)}
+  100%{transform:scale(1.05) translate(-2%,1%)}
+}
+@keyframes mk-scroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+@keyframes mk-pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.5}
+}
+
+/* --- Degrades de texte --- */
+.mrmk-fr.v1 .mk-grad,
+.mrmk-fr.v1 .mk-grad-green{
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+}
+.mrmk-fr.v1 .mk-grad{background-image:linear-gradient(to bottom right,var(--mk-cyan),var(--mk-purple))}
+.mrmk-fr.v1 .mk-grad-green{background-image:linear-gradient(to bottom right,var(--mk-green),var(--mk-cyan))}
+
+/* --- CTA repete dans la page (pas de header : le menu du site fait office de nav) --- */
+.mrmk-fr.v1 .mk-cta-band{display:flex;justify-content:center;margin-top:56px}
+.mrmk-fr.v1 .mk-cta-band--hero{margin-top:48px}
+
+/* --- Hero --- */
+.mrmk-fr.v1 .mk-hero{
+  position:relative;
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;
+  padding:128px 32px 96px;
+  overflow:hidden;
+}
+.mrmk-fr.v1 .mk-hero-mesh{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%,rgba(0,229,255,0.07) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 70%,rgba(167,139,250,0.06) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(0,255,136,0.03) 0%,transparent 50%);
+  animation:mk-mesh-drift 25s ease-in-out infinite alternate;
+}
+.mrmk-fr.v1 .mk-hero-grid{
+  position:absolute;inset:0;z-index:-1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.015) 1px,transparent 1px);
+  background-size:80px 80px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%);
+  mask-image:radial-gradient(ellipse at center,#000 30%,transparent 70%);
+}
+.mrmk-fr.v1 .mk-hero-inner{position:relative;z-index:1;max-width:56rem}
+
+.mrmk-fr.v1 .mk-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 20px;
+  border:1px solid rgba(0,229,255,0.2);
+  background:rgba(0,229,255,0.05);
+  border-radius:9999px;
+  font-size:0.78rem;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--mk-cyan);
+  margin-bottom:40px;
+}
+.mrmk-fr.v1 .mk-badge-dot{
+  width:6px;height:6px;border-radius:9999px;
+  background:var(--mk-cyan);
+  box-shadow:0 0 8px var(--mk-cyan);
+  animation:mk-pulse 2s cubic-bezier(.4,0,.6,1) infinite;
+}
+.mrmk-fr.v1 .mk-h1{
+  font-family:var(--mk-display);
+  font-size:3.75rem;font-weight:800;
+  line-height:1.08;letter-spacing:-0.05em;
+  margin-bottom:28px;
+}
+.mrmk-fr.v1 .mk-hero-lead{
+  font-size:1.25rem;line-height:1.625;
+  color:var(--mk-dim);
+  max-width:42rem;margin:0 auto 48px;
+}
+.mrmk-fr.v1 .mk-hero-lead strong{color:var(--mk-fg);font-weight:600}
+
+/* --- Bandeau de stats --- */
+.mrmk-fr.v1 .mk-stats{
+  display:flex;justify-content:center;gap:1px;
+  background:var(--mk-border);
+  border:1px solid var(--mk-border);
+  border-radius:16px;overflow:hidden;
+  max-width:56rem;margin:0 auto;
+}
+.mrmk-fr.v1 .mk-stat{flex:1 1 auto;padding:24px;background:var(--mk-card);text-align:center}
+.mrmk-fr.v1 .mk-stat-n{
+  font-family:var(--mk-display);
+  font-size:1.875rem;line-height:2.25rem;font-weight:700;
+  color:var(--mk-cyan);white-space:nowrap;
+}
+.mrmk-fr.v1 .mk-stat-l{
+  font-size:0.7rem;color:var(--mk-dim);
+  text-transform:uppercase;letter-spacing:0.1em;
+  margin-top:4px;
+}
+
+/* --- Ticker defilant --- */
+.mrmk-fr.v1 .mk-ticker{
+  padding:32px 0;
+  border-top:1px solid var(--mk-border);
+  border-bottom:1px solid var(--mk-border);
+  background:var(--mk-black);
+  overflow:hidden;position:relative;
+}
+.mrmk-fr.v1 .mk-ticker-track{
+  display:flex;gap:48px;
+  width:max-content;white-space:nowrap;
+  animation:mk-scroll 30s linear infinite;
+}
+.mrmk-fr.v1 .mk-ticker-row{
+  display:flex;align-items:center;gap:48px;
+  font-family:var(--mk-display);
+  font-size:0.875rem;line-height:1.25rem;font-weight:500;
+  color:var(--mk-dim);
+}
+.mrmk-fr.v1 .mk-ticker-row strong{
+  color:var(--mk-cyan);
+  font-size:1.125rem;line-height:1.75rem;font-weight:700;
+}
+
+/* --- Ossature de section --- */
+.mrmk-fr.v1 .mk-sec{position:relative;padding:112px 32px}
+.mrmk-fr.v1 .mk-sec--black{background:var(--mk-black)}
+.mrmk-fr.v1 .mk-sec--dark{background:var(--mk-dark)}
+.mrmk-fr.v1 .mk-sec--center{text-align:center}
+.mrmk-fr.v1 .mk-wrap{max-width:72rem;margin:0 auto}
+.mrmk-fr.v1 .mk-eyebrow{
+  color:var(--mk-cyan);
+  font-size:0.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.2em;
+  margin-bottom:16px;
+}
+.mrmk-fr.v1 .mk-h2{
+  font-family:var(--mk-display);
+  font-size:3rem;font-weight:700;
+  letter-spacing:-0.025em;line-height:1.25;
+  margin-bottom:16px;
+}
+.mrmk-fr.v1 .mk-h2--sm{font-size:2.25rem;line-height:2.5rem}
+.mrmk-fr.v1 .mk-sec-lead{
+  font-size:1.125rem;line-height:1.625;
+  color:var(--mk-dim);
+  max-width:36rem;margin-bottom:56px;
+}
+.mrmk-fr.v1 .mk-sec-lead strong{color:var(--mk-fg)}
+.mrmk-fr.v1 .mk-sec--center .mk-sec-lead{margin-left:auto;margin-right:auto}
+.mrmk-fr.v1 .mk-sec-glow{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:100%;height:100%;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(0,229,255,0.04) 0%,transparent 70%);
+}
+
+/* --- Ecosysteme --- */
+.mrmk-fr.v1 .mk-eco{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+  background:var(--mk-border);
+  border:1px solid var(--mk-border);
+  border-radius:24px;overflow:hidden;
+}
+.mrmk-fr.v1 .mk-eco-card{
+  position:relative;
+  display:flex;flex-direction:column;
+  padding:32px;
+  background:var(--mk-card);
+  border-right:1px solid var(--mk-border);
+  border-bottom:1px solid var(--mk-border);
+  transition:background-color .3s ease,transform .3s ease;
+}
+.mrmk-fr.v1 .mk-eco-card:last-child{border-right:0}
+.mrmk-fr.v1 a.mk-eco-card{cursor:pointer}
+.mrmk-fr.v1 a.mk-eco-card:hover{background:var(--mk-card-hover);transform:translateY(-4px)}
+.mrmk-fr.v1 .mk-eco-arrow{
+  position:absolute;top:24px;right:24px;
+  color:var(--mk-cyan);
+  opacity:0;transform:translateX(8px);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.mrmk-fr.v1 a.mk-eco-card:hover .mk-eco-arrow{opacity:1;transform:translateX(0)}
+.mrmk-fr.v1 .mk-tag{
+  display:inline-block;width:-moz-fit-content;width:fit-content;
+  padding:4px 10px;border-radius:6px;
+  font-size:0.65rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.1em;
+  margin-bottom:14px;
+}
+.mrmk-fr.v1 .mk-tag--yt{background:rgba(239,68,68,0.1);color:var(--mk-red)}
+.mrmk-fr.v1 .mk-tag--cyan{background:rgba(0,229,255,0.1);color:var(--mk-cyan)}
+.mrmk-fr.v1 .mk-tag--orange{background:rgba(255,140,66,0.1);color:var(--mk-orange)}
+.mrmk-fr.v1 .mk-tag--purple{background:rgba(167,139,250,0.1);color:var(--mk-purple)}
+.mrmk-fr.v1 .mk-tag--x{background:rgba(255,255,255,0.1);color:var(--mk-gray)}
+.mrmk-fr.v1 .mk-eco-title{
+  font-family:var(--mk-display);
+  font-size:1.125rem;line-height:1.75rem;font-weight:600;
+  margin-bottom:8px;
+  transition:color .3s ease;
+}
+.mrmk-fr.v1 a.mk-eco-card:hover .mk-eco-title{color:var(--mk-cyan)}
+.mrmk-fr.v1 .mk-eco-desc{
+  flex:1 1 auto;
+  color:var(--mk-dim);
+  font-size:0.88rem;line-height:1.625;
+  margin-bottom:24px;
+}
+.mrmk-fr.v1 .mk-eco-cta{
+  margin-top:auto;
+  display:flex;align-items:center;gap:8px;
+  color:var(--mk-cyan);
+  font-size:0.75rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.05em;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.mrmk-fr.v1 a.mk-eco-card:hover .mk-eco-cta{opacity:1;transform:translateY(0)}
+
+/* --- International --- */
+.mrmk-fr.v1 .mk-intl{
+  display:flex;flex-wrap:wrap;gap:1px;
+  background:var(--mk-border);
+  border:1px solid var(--mk-border);
+  border-radius:16px;overflow:hidden;
+}
+.mrmk-fr.v1 .mk-intl-item{
+  flex:1 1 0%;min-width:160px;
+  position:relative;
+  padding:32px;
+  background:var(--mk-card);
+  text-align:center;
+  border-right:1px solid var(--mk-border);
+  transition:background-color .3s ease,transform .3s ease;
+}
+.mrmk-fr.v1 .mk-intl-item:last-child{border-right:0}
+.mrmk-fr.v1 a.mk-intl-item{cursor:pointer}
+.mrmk-fr.v1 a.mk-intl-item:hover{background:var(--mk-card-hover);transform:translateY(-4px)}
+.mrmk-fr.v1 .mk-intl-arrow{
+  position:absolute;top:16px;right:16px;
+  color:var(--mk-cyan);
+  opacity:0;transform:translateX(4px);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.mrmk-fr.v1 a.mk-intl-item:hover .mk-intl-arrow{opacity:1;transform:translateX(0)}
+.mrmk-fr.v1 .mk-flag{display:block;font-size:2.25rem;line-height:2.5rem;margin-bottom:12px}
+.mrmk-fr.v1 .mk-intl-name{
+  font-family:var(--mk-display);
+  font-size:0.875rem;line-height:1.25rem;font-weight:600;
+  margin-bottom:2px;
+  transition:color .3s ease;
+}
+.mrmk-fr.v1 a.mk-intl-item:hover .mk-intl-name{color:var(--mk-cyan)}
+.mrmk-fr.v1 .mk-intl-country{display:block;font-size:0.72rem;color:var(--mk-dim);margin-bottom:16px}
+.mrmk-fr.v1 .mk-intl-country--last{margin-bottom:0}
+.mrmk-fr.v1 .mk-intl-cta{
+  margin-top:16px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  color:var(--mk-cyan);
+  font-size:0.65rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.05em;
+  opacity:0;transform:translateY(4px);
+  transition:opacity .3s ease,transform .3s ease;
+}
+.mrmk-fr.v1 a.mk-intl-item:hover .mk-intl-cta{opacity:1;transform:translateY(0)}
+
+/* --- Audience --- */
+.mrmk-fr.v1 .mk-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.mrmk-fr.v1 .mk-panel{
+  background:var(--mk-card);
+  border:1px solid var(--mk-border);
+  border-radius:24px;
+  padding:40px;
+}
+.mrmk-fr.v1 .mk-panel-title{
+  font-family:var(--mk-display);
+  font-size:1.125rem;line-height:1.75rem;font-weight:600;
+  color:var(--mk-dim);
+  margin-bottom:32px;
+}
+.mrmk-fr.v1 .mk-bar{margin-bottom:20px}
+.mrmk-fr.v1 .mk-bar-head{display:flex;justify-content:space-between;gap:12px;font-size:0.82rem;margin-bottom:6px}
+.mrmk-fr.v1 .mk-bar-val{color:var(--mk-dim);font-variant-numeric:tabular-nums}
+.mrmk-fr.v1 .mk-bar-track{height:4px;background:rgba(255,255,255,0.05);border-radius:9999px;overflow:hidden}
+.mrmk-fr.v1 .mk-bar-fill{height:100%;border-radius:9999px;transition:width 1s ease}
+.mrmk-fr.v1 .mk-bar-fill--dim{background:var(--mk-dim)}
+.mrmk-fr.v1 .mk-bar-fill--purple{background:var(--mk-purple)}
+.mrmk-fr.v1 .mk-bar-fill--cyan{background:var(--mk-cyan)}
+.mrmk-fr.v1 .mk-bar-fill--cyan-soft{background:var(--mk-cyan-soft)}
+.mrmk-fr.v1 .mk-bar-fill--orange{background:var(--mk-orange)}
+.mrmk-fr.v1 .mk-bar-fill--pink{background:var(--mk-pink)}
+
+.mrmk-fr.v1 .mk-persona{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:24px;row-gap:32px;
+}
+.mrmk-fr.v1 .mk-persona-item{display:flex;flex-direction:column}
+.mrmk-fr.v1 .mk-persona-n{
+  font-family:var(--mk-display);
+  font-size:1.875rem;line-height:2.25rem;font-weight:700;
+  letter-spacing:-0.025em;
+  color:var(--mk-cyan);
+  margin-bottom:4px;
+}
+.mrmk-fr.v1 .mk-persona-l{
+  color:var(--mk-fg);font-weight:600;
+  font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;
+  margin-bottom:2px;
+}
+.mrmk-fr.v1 .mk-persona-s{font-size:0.75rem;line-height:1.25;color:var(--mk-dim)}
+
+/* --- Pourquoi nous --- */
+.mrmk-fr.v1 .mk-why{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+  background:var(--mk-border);
+  border:1px solid var(--mk-border);
+  border-radius:24px;overflow:hidden;
+}
+.mrmk-fr.v1 .mk-why-item{padding:40px;background:var(--mk-card);text-align:left;transition:background-color .3s ease}
+.mrmk-fr.v1 .mk-why-item:hover{background:var(--mk-card-hover)}
+.mrmk-fr.v1 .mk-why-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(0,229,255,0.1);
+  border:1px solid rgba(0,229,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--mk-cyan);
+  margin-bottom:20px;
+}
+.mrmk-fr.v1 .mk-why-title{font-family:var(--mk-display);font-size:1rem;line-height:1.5rem;font-weight:600;margin-bottom:10px}
+.mrmk-fr.v1 .mk-why-desc{color:var(--mk-dim);font-size:0.85rem;line-height:1.625}
+
+/* --- Partenaires --- */
+.mrmk-fr.v1 .mk-partners-glow{
+  position:absolute;inset:0;
+  opacity:0.02;pointer-events:none;
+  background:radial-gradient(circle at center,var(--mk-cyan) 0%,transparent 70%);
+}
+.mrmk-fr.v1 .mk-logos{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  column-gap:32px;row-gap:64px;align-items:center;
+}
+.mrmk-fr.v1 .mk-logo{
+  display:flex;align-items:center;justify-content:center;
+  opacity:.8;
+  transition:opacity .3s ease,transform .3s ease;
+}
+.mrmk-fr.v1 .mk-logo:hover{opacity:1;transform:scale(1.05)}
+.mrmk-fr.v1 .mk-logo-box{
+  width:100%;height:64px;padding:8px;
+  display:flex;align-items:center;justify-content:center;
+}
+.mrmk-fr.v1 .mk-logo-box--flush{padding:0}
+.mrmk-fr.v1 .mk-logo-box img{max-height:100%;max-width:100%;width:auto;object-fit:contain}
+.mrmk-fr.v1 .mk-logo-img--zoom{transform:scale(1.25)}
+.mrmk-fr.v1 .mk-logo-img--invert{filter:brightness(0) invert(1)}
+
+/* --- Formats --- */
+.mrmk-fr.v1 .mk-formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mrmk-fr.v1 .mk-format{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+  background:var(--mk-card);
+  border:1px solid var(--mk-border);
+  border-radius:24px;
+  padding:32px;
+  transition:border-color .3s ease,transform .3s ease;
+}
+.mrmk-fr.v1 .mk-format:hover{border-color:rgba(0,229,255,0.2);transform:translateY(-4px)}
+.mrmk-fr.v1 .mk-format-top{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--mk-cyan),var(--mk-purple));
+  opacity:0;transition:opacity .3s ease;
+}
+.mrmk-fr.v1 .mk-format:hover .mk-format-top{opacity:1}
+.mrmk-fr.v1 .mk-format-kicker{
+  color:var(--mk-cyan);
+  font-size:0.6rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.1em;
+  margin-bottom:14px;
+}
+.mrmk-fr.v1 .mk-format-title{font-family:var(--mk-display);font-size:1.125rem;line-height:1.75rem;font-weight:600;margin-bottom:10px}
+.mrmk-fr.v1 .mk-format-desc{flex:1 1 auto;color:var(--mk-dim);font-size:0.88rem;line-height:1.625;margin-bottom:20px}
+.mrmk-fr.v1 .mk-format-foot{
+  margin-top:20px;padding-top:16px;
+  border-top:1px solid var(--mk-border);
+  font-size:0.78rem;color:var(--mk-dim);
+}
+
+/* --- Success stories --- */
+.mrmk-fr.v1 .mk-stories{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:32px;margin-bottom:64px;
+}
+.mrmk-fr.v1 .mk-story{
+  display:flex;flex-direction:column;height:100%;
+  background:var(--mk-card);
+  border:1px solid var(--mk-border);
+  border-radius:24px;
+  padding:40px;
+  transition:border-color .3s ease;
+}
+.mrmk-fr.v1 .mk-story:hover{border-color:rgba(0,229,255,0.2)}
+.mrmk-fr.v1 .mk-story-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+  margin-bottom:32px;
+}
+.mrmk-fr.v1 .mk-story-logo{height:40px;width:128px;display:flex;align-items:center}
+.mrmk-fr.v1 .mk-story-logo img{
+  max-height:100%;max-width:100%;width:auto;object-fit:contain;
+  opacity:.8;transition:opacity .3s ease;
+}
+.mrmk-fr.v1 .mk-story:hover .mk-story-logo img{opacity:1}
+.mrmk-fr.v1 .mk-story-pill{
+  padding:4px 12px;border-radius:9999px;
+  background:rgba(0,229,255,0.1);
+  border:1px solid rgba(0,229,255,0.2);
+  color:var(--mk-cyan);
+  font-size:0.65rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.05em;
+}
+.mrmk-fr.v1 .mk-story-list{margin-bottom:40px}
+.mrmk-fr.v1 .mk-story-li{display:flex;align-items:center;gap:12px;color:var(--mk-fg)}
+.mrmk-fr.v1 .mk-story-li + .mk-story-li{margin-top:16px}
+.mrmk-fr.v1 .mk-story-li svg{color:var(--mk-cyan);flex:0 0 auto}
+.mrmk-fr.v1 .mk-story-li span{font-size:0.875rem;line-height:1.25rem;font-weight:500}
+.mrmk-fr.v1 .mk-story-quote{
+  position:relative;
+  margin-top:auto;padding-top:32px;
+  border-top:1px solid var(--mk-border);
+}
+.mrmk-fr.v1 .mk-story-quote svg{
+  position:absolute;top:-16px;left:-8px;
+  color:rgba(0,229,255,0.1);
+}
+.mrmk-fr.v1 .mk-story-quote p{
+  position:relative;z-index:1;
+  color:var(--mk-dim);
+  font-size:0.9rem;line-height:1.625;font-style:italic;
+}
+
+/* --- CTA final --- */
+.mrmk-fr.v1 .mk-cta{
+  position:relative;overflow:hidden;
+  padding:128px 32px;
+  background:var(--mk-black);
+  text-align:center;
+}
+.mrmk-fr.v1 .mk-cta-glow{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 100%,rgba(0,229,255,0.06),transparent 70%),
+    radial-gradient(ellipse 50% 40% at 30% 80%,rgba(167,139,250,0.04),transparent 60%);
+}
+.mrmk-fr.v1 .mk-cta-inner{position:relative;z-index:1;max-width:42rem;margin:0 auto}
+.mrmk-fr.v1 .mk-cta-lead{font-size:1.125rem;line-height:1.625;color:var(--mk-dim);margin-bottom:40px}
+.mrmk-fr.v1 .mk-cta-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:48px}
+.mrmk-fr.v1 .mk-btn-lg{
+  padding:14px 32px;
+  font-size:1rem;line-height:1.5rem;font-weight:700;
+  border-radius:12px;
+  transition:box-shadow .25s ease,transform .25s ease,border-color .25s ease,background-color .25s ease;
+}
+.mrmk-fr.v1 .mk-btn-lg--primary{background:var(--mk-cyan);color:var(--mk-black)}
+.mrmk-fr.v1 .mk-btn-lg--primary:hover{box-shadow:0 0 32px rgba(0,229,255,0.35);transform:translateY(-2px)}
+.mrmk-fr.v1 .mk-btn-lg--ghost{background:transparent;color:var(--mk-fg);border:1px solid var(--mk-border)}
+.mrmk-fr.v1 .mk-btn-lg--ghost:hover{border-color:var(--mk-cyan);background:rgba(0,229,255,0.05)}
+.mrmk-fr.v1 .mk-contact{
+  display:flex;justify-content:center;gap:32px;
+  font-size:0.875rem;line-height:1.25rem;color:var(--mk-dim);
+}
+.mrmk-fr.v1 .mk-contact-item{display:flex;align-items:center;justify-content:center;gap:8px}
+.mrmk-fr.v1 .mk-contact-item svg{color:var(--mk-cyan);flex:0 0 auto}
+.mrmk-fr.v1 .mk-contact-item a{color:var(--mk-fg);transition:color .2s ease}
+.mrmk-fr.v1 .mk-contact-item a:hover{color:var(--mk-cyan)}
+
+
+/* ===== Requetes de conteneur (largeur de la colonne, pas de l'ecran) ===== */
+
+/* < lg (1024px) */
+@container (max-width:1023px){
+  .mrmk-fr.v1 .mk-h1{font-size:2.25rem}
+  .mrmk-fr.v1 .mk-eco{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mrmk-fr.v1 .mk-why{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mrmk-fr.v1 .mk-formats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mrmk-fr.v1 .mk-logos{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* < md (768px) */
+@container (max-width:767px){
+
+  .mrmk-fr.v1 .mk-h1{font-size:1.875rem}
+  .mrmk-fr.v1 .mk-hero-lead{font-size:1.125rem}
+
+  .mrmk-fr.v1 .mk-stats{flex-direction:column}
+  .mrmk-fr.v1 .mk-stat{padding:16px}
+  .mrmk-fr.v1 .mk-stat-n{font-size:1.5rem;line-height:2rem}
+  .mrmk-fr.v1 .mk-stat-l{font-size:0.65rem}
+
+  .mrmk-fr.v1 .mk-h2{font-size:2.25rem}
+  .mrmk-fr.v1 .mk-h2--sm{font-size:1.875rem;line-height:2.25rem}
+
+  .mrmk-fr.v1 .mk-eco{grid-template-columns:minmax(0,1fr)}
+  .mrmk-fr.v1 .mk-why{grid-template-columns:minmax(0,1fr)}
+  .mrmk-fr.v1 .mk-formats{grid-template-columns:minmax(0,1fr)}
+  .mrmk-fr.v1 .mk-two{grid-template-columns:minmax(0,1fr)}
+  .mrmk-fr.v1 .mk-stories{grid-template-columns:minmax(0,1fr)}
+  .mrmk-fr.v1 .mk-story{padding:32px}
+  .mrmk-fr.v1 .mk-logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mrmk-fr.v1 .mk-logo-box{height:48px}
+
+  .mrmk-fr.v1 .mk-audience-head{text-align:center}
+  .mrmk-fr.v1 .mk-audience-head .mk-sec-lead{margin-left:auto;margin-right:auto}
+
+  .mrmk-fr.v1 .mk-contact{flex-direction:column;gap:32px}
+}
+
+/* < sm (640px) */
+@container (max-width:639px){
+  .mrmk-fr.v1 .mk-logos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Respect de la preference systeme "moins d'animations" */
+@media (prefers-reduced-motion:reduce){
+  .mrmk-fr.v1 .mk-hero-mesh,
+  .mrmk-fr.v1 .mk-ticker-track,
+  .mrmk-fr.v1 .mk-badge-dot{animation:none}
+}
+</style>
+
+<div class="mrmk-fr v1">
+
+  <!-- ============ HERO ============ -->
+  <section class="mk-hero">
+    <div class="mk-hero-mesh" aria-hidden="true"></div>
+    <div class="mk-hero-grid" aria-hidden="true"></div>
+
+    <div class="mk-hero-inner">
+      <div class="mk-badge">
+        <span class="mk-badge-dot" aria-hidden="true"></span>
+        MoneyRadar Media Kit
+      </div>
+
+      <h1 class="mk-h1">
+        La plus grande <br />communaut&eacute; <span class="mk-grad"> d'investisseurs <br />en France et au-del&agrave;.</span>
+      </h1>
+
+      <p class="mk-hero-lead">
+        Money Radar est le <strong>premier m&eacute;dia finance &amp; crypto en Europe francophone</strong>.
+        Nous ne faisons pas de la visibilit&eacute;, nous cr&eacute;ons de la confiance
+        entre votre marque et une communaut&eacute; de plus de 600&nbsp;000 investisseurs actifs.
+      </p>
+
+      <div class="mk-stats">
+        <div class="mk-stat">
+          <div class="mk-stat-n">6.15M+</div>
+          <div class="mk-stat-l">Vues / 90 jours</div>
+        </div>
+        <div class="mk-stat">
+          <div class="mk-stat-n">4.65 Md&euro;</div>
+          <div class="mk-stat-l">Trading Volume total</div>
+        </div>
+        <div class="mk-stat">
+          <div class="mk-stat-n">6</div>
+          <div class="mk-stat-l">Cha&icirc;nes YouTube</div>
+        </div>
+        <div class="mk-stat">
+          <div class="mk-stat-n">3</div>
+          <div class="mk-stat-l">Langues</div>
+        </div>
+        <div class="mk-stat">
+          <div class="mk-stat-n">90%</div>
+          <div class="mk-stat-l">Investisseurs actifs</div>
+        </div>
+      </div>
+
+      <div class="mk-cta-band mk-cta-band--hero">
+        <a class="mk-btn-lg mk-btn-lg--primary" href="https://calendly.com/greg-moneyradar/30min" target="_blank" rel="noopener noreferrer">Parlons-en &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="mk-ticker">
+    <div class="mk-ticker-track">
+      <div class="mk-ticker-row">
+        <span>YouTube Finance <strong>6,15M</strong> vues/trim.</span>
+        <span>Crypto DeFi Blockchain</span>
+        <span>Top <strong>4</strong> Newsletter de Finance en France - <strong>100K+</strong> abonn&eacute;s sur Substack</span>
+        <span>International FR &middot; DE &middot; ES</span>
+        <span>Audience <strong>90%</strong> investisseurs actifs</span>
+        <span>SEO moneyradar.org</span>
+        <span>Watch time <strong>724K</strong> heures/trim.</span>
+        <span>Croissance <strong>+54K</strong> abonn&eacute;s/trim.</span>
+      </div>
+      <div class="mk-ticker-row" aria-hidden="true">
+        <span>YouTube Finance <strong>6,15M</strong> vues/trim.</span>
+        <span>Crypto DeFi Blockchain</span>
+        <span>Top <strong>4</strong> Newsletter de Finance en France - <strong>100K+</strong> abonn&eacute;s sur Substack</span>
+        <span>International FR &middot; DE &middot; ES</span>
+        <span>Audience <strong>90%</strong> investisseurs actifs</span>
+        <span>SEO moneyradar.org</span>
+        <span>Watch time <strong>724K</strong> heures/trim.</span>
+        <span>Croissance <strong>+54K</strong> abonn&eacute;s/trim.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ECOSYSTEME ============ -->
+  <section id="mk-ecosystem" class="mk-sec mk-sec--black">
+    <div class="mk-sec-glow" aria-hidden="true"></div>
+    <div class="mk-wrap">
+      <div class="mk-eyebrow">Notre &eacute;cosyst&egrave;me</div>
+      <h2 class="mk-h2">Un r&eacute;seau m&eacute;dia 360 multi-canal,<br />pens&eacute; pour la <span class="mk-grad">finance.</span></h2>
+      <p class="mk-sec-lead">Chaque canal a sa mission. Ensemble, ils forment un funnel <strong>d&eacute;couverte &rarr; &eacute;ducation &rarr; conversion</strong> pour votre marque.</p>
+
+      <div class="mk-eco">
+
+        <a class="mk-eco-card" href="https://www.youtube.com/@MoneyRadar" target="_blank" rel="noopener noreferrer">
+          <span class="mk-eco-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </span>
+          <span class="mk-tag mk-tag--yt">YouTube &mdash; Cha&icirc;ne principale</span>
+          <h3 class="mk-eco-title">MoneyRadar</h3>
+          <p class="mk-eco-desc">La cha&icirc;ne phare. &Eacute;conomie, g&eacute;opolitique, investissement et finance personnelle. Chaque vid&eacute;o guide vers des d&eacute;cisions financi&egrave;res &eacute;clair&eacute;es.</p>
+          <span class="mk-eco-cta">
+            Visiter
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="mk-eco-card" href="https://www.youtube.com/@MoneyRadarCrypto" target="_blank" rel="noopener noreferrer">
+          <span class="mk-eco-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </span>
+          <span class="mk-tag mk-tag--yt">YouTube &mdash; Crypto</span>
+          <h3 class="mk-eco-title">MoneyRadar Crypto</h3>
+          <p class="mk-eco-desc">DeFi, NFT, analyse de projets, tutos blockchain. L'entr&eacute;e id&eacute;ale pour les marques crypto visant un public francophone &eacute;duqu&eacute;.</p>
+          <span class="mk-eco-cta">
+            Visiter
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="mk-eco-card" href="https://www.youtube.com/@MoneyRadarAvis" target="_blank" rel="noopener noreferrer">
+          <span class="mk-eco-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </span>
+          <span class="mk-tag mk-tag--yt">YouTube &mdash; Reviews</span>
+          <h3 class="mk-eco-title">MoneyRadar Avis</h3>
+          <p class="mk-eco-desc">Tests d&eacute;taill&eacute;s de plateformes financi&egrave;res. Le format parfait pour g&eacute;n&eacute;rer confiance et inscriptions qualifi&eacute;es.</p>
+          <span class="mk-eco-cta">
+            Visiter
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="mk-eco-card" href="https://www.youtube.com/@Future-Radar" target="_blank" rel="noopener noreferrer">
+          <span class="mk-eco-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </span>
+          <span class="mk-tag mk-tag--yt">YouTube &mdash; Tech &amp; IA</span>
+          <h3 class="mk-eco-title">FutureRadar</h3>
+          <p class="mk-eco-desc">IA, robotique, biotech, espace. Pour les marques tech-forward qui veulent associer leur image &agrave; l'innovation.</p>
+          <span class="mk-eco-cta">
+            Visiter
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="mk-eco-card" href="https://moneyradar.org" target="_blank" rel="noopener noreferrer">
+          <span class="mk-eco-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </span>
+          <span class="mk-tag mk-tag--cyan">&#127760; SEO</span>
+          <h3 class="mk-eco-title">moneyradar.org</h3>
+          <p class="mk-eco-desc">Guides d'investissement, comparatifs SEO-optimis&eacute;s. Du trafic organique qualifi&eacute; qui travaille pour votre marque 24h/24.</p>
+          <span class="mk-eco-cta">
+            Visiter
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="mk-eco-card" href="https://moneyradar.substack.com" target="_blank" rel="noopener noreferrer">
+          <span class="mk-eco-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </span>
+          <span class="mk-tag mk-tag--orange">&#128232; Newsletter</span>
+          <h3 class="mk-eco-title">3 Newsletters Substack</h3>
+          <p class="mk-eco-desc">Finance, Crypto, Tech. Top 5 en France dans la niche Finance. Un acc&egrave;s direct &agrave; la bo&icirc;te mail de votre cible id&eacute;ale.</p>
+          <span class="mk-eco-cta">
+            Visiter
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="mk-eco-card" href="https://twitter.com/MoneyRadar_FR" target="_blank" rel="noopener noreferrer">
+          <span class="mk-eco-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </span>
+          <span class="mk-tag mk-tag--x">&#120143; Twitter</span>
+          <h3 class="mk-eco-title">X / Twitter</h3>
+          <p class="mk-eco-desc">3 comptes actifs. Veille de march&eacute; en temps r&eacute;el, threads viraux. Amplification garantie de chaque campagne.</p>
+          <span class="mk-eco-cta">
+            Visiter
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="mk-eco-card" href="https://www.instagram.com/moneyradar_fr/" target="_blank" rel="noopener noreferrer">
+          <span class="mk-eco-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </span>
+          <span class="mk-tag mk-tag--purple">&#128241; Social</span>
+          <h3 class="mk-eco-title">Instagram &middot; TikTok &middot; Threads</h3>
+          <p class="mk-eco-desc">Formats courts, reels, stories. Couverture maximale sur tous les points de contact.</p>
+          <span class="mk-eco-cta">
+            Visiter
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <div class="mk-eco-card">
+          <span class="mk-tag mk-tag--cyan">&Agrave; venir</span>
+          <h3 class="mk-eco-title">Et bien plus en pr&eacute;paration !</h3>
+          <p class="mk-eco-desc">De nouveaux canaux et formats arrivent prochainement pour renforcer notre pr&eacute;sence m&eacute;dia.</p>
+        </div>
+
+      </div>
+
+      <div class="mk-cta-band">
+        <a class="mk-btn-lg mk-btn-lg--primary" href="https://calendly.com/greg-moneyradar/30min" target="_blank" rel="noopener noreferrer">Parlons-en &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INTERNATIONAL ============ -->
+  <section class="mk-sec mk-sec--dark">
+    <div class="mk-wrap">
+      <div class="mk-eyebrow">Expansion internationale</div>
+      <h2 class="mk-h2">Votre campagne,<br />dans <span class="mk-grad-green">3 langues.</span></h2>
+      <p class="mk-sec-lead">Nos cha&icirc;nes de review internationales vous permettent de lancer des campagnes multi-march&eacute;s depuis <strong>un seul partenariat</strong>.</p>
+
+      <div class="mk-intl">
+
+        <a class="mk-intl-item" href="https://www.youtube.com/@MoneyRadar_FR" target="_blank" rel="noopener noreferrer">
+          <span class="mk-intl-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </span>
+          <span class="mk-flag">&#127467;&#127479;</span>
+          <h4 class="mk-intl-name">MoneyRadar</h4>
+          <span class="mk-intl-country">France</span>
+          <span class="mk-intl-cta">
+            Voir
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="mk-intl-item" href="https://www.youtube.com/@GeldNavigators" target="_blank" rel="noopener noreferrer">
+          <span class="mk-intl-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </span>
+          <span class="mk-flag">&#127465;&#127466;</span>
+          <h4 class="mk-intl-name">GeldNavigator</h4>
+          <span class="mk-intl-country">Allemagne</span>
+          <span class="mk-intl-cta">
+            Voir
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <a class="mk-intl-item" href="https://www.youtube.com/@NaviDineraria" target="_blank" rel="noopener noreferrer">
+          <span class="mk-intl-arrow" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </span>
+          <span class="mk-flag">&#127466;&#127480;</span>
+          <h4 class="mk-intl-name">NaviDineraria</h4>
+          <span class="mk-intl-country">Espagne</span>
+          <span class="mk-intl-cta">
+            Voir
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+
+        <div class="mk-intl-item">
+          <span class="mk-flag">&#127482;&#127480;</span>
+          <h4 class="mk-intl-name">US Channel</h4>
+          <span class="mk-intl-country mk-intl-country--last">Coming soon</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ AUDIENCE ============ -->
+  <section class="mk-sec mk-sec--black">
+    <div class="mk-wrap">
+      <div class="mk-audience-head">
+        <div class="mk-eyebrow">Notre audience</div>
+        <h2 class="mk-h2">Pas des spectateurs.<br /><span class="mk-grad">Des investisseurs.</span></h2>
+        <p class="mk-sec-lead"><strong>90% de notre audience investit activement</strong> en crypto et en bourse. C'est l'audience dont votre marque r&ecirc;ve.</p>
+      </div>
+
+      <div class="mk-two">
+
+        <div class="mk-panel">
+          <h3 class="mk-panel-title">R&eacute;partition par &acirc;ge</h3>
+
+          <div class="mk-bar">
+            <div class="mk-bar-head"><span>18&ndash;24 ans</span><span class="mk-bar-val">3,3%</span></div>
+            <div class="mk-bar-track"><div class="mk-bar-fill mk-bar-fill--dim" style="width:11%"></div></div>
+          </div>
+          <div class="mk-bar">
+            <div class="mk-bar-head"><span>25&ndash;34 ans</span><span class="mk-bar-val">22,2%</span></div>
+            <div class="mk-bar-track"><div class="mk-bar-fill mk-bar-fill--purple" style="width:72%"></div></div>
+          </div>
+          <div class="mk-bar">
+            <div class="mk-bar-head"><span>35&ndash;44 ans</span><span class="mk-bar-val">31,0%</span></div>
+            <div class="mk-bar-track"><div class="mk-bar-fill mk-bar-fill--cyan" style="width:100%"></div></div>
+          </div>
+          <div class="mk-bar">
+            <div class="mk-bar-head"><span>45&ndash;54 ans</span><span class="mk-bar-val">23,7%</span></div>
+            <div class="mk-bar-track"><div class="mk-bar-fill mk-bar-fill--cyan-soft" style="width:76%"></div></div>
+          </div>
+          <div class="mk-bar">
+            <div class="mk-bar-head"><span>55&ndash;64 ans</span><span class="mk-bar-val">13,2%</span></div>
+            <div class="mk-bar-track"><div class="mk-bar-fill mk-bar-fill--orange" style="width:43%"></div></div>
+          </div>
+          <div class="mk-bar">
+            <div class="mk-bar-head"><span>65+ ans</span><span class="mk-bar-val">6,7%</span></div>
+            <div class="mk-bar-track"><div class="mk-bar-fill mk-bar-fill--pink" style="width:22%"></div></div>
+          </div>
+        </div>
+
+        <div class="mk-panel">
+          <h3 class="mk-panel-title">Profil type</h3>
+          <div class="mk-persona">
+            <div class="mk-persona-item">
+              <span class="mk-persona-n">93,9%</span>
+              <span class="mk-persona-l">Hommes</span>
+              <span class="mk-persona-s">D&eacute;cideurs financiers</span>
+            </div>
+            <div class="mk-persona-item">
+              <span class="mk-persona-n">27%</span>
+              <span class="mk-persona-l">Entrepreneurs</span>
+              <span class="mk-persona-s">Chefs d'entreprise</span>
+            </div>
+            <div class="mk-persona-item">
+              <span class="mk-persona-n">57%</span>
+              <span class="mk-persona-l">Salari&eacute;s</span>
+              <span class="mk-persona-s">Cadres &amp; actifs</span>
+            </div>
+            <div class="mk-persona-item">
+              <span class="mk-persona-n">90%</span>
+              <span class="mk-persona-l">Investisseurs</span>
+              <span class="mk-persona-s">Crypto &amp; Actions</span>
+            </div>
+            <div class="mk-persona-item">
+              <span class="mk-persona-n">25-54</span>
+              <span class="mk-persona-l">Ans</span>
+              <span class="mk-persona-s">76,9% de l'audience</span>
+            </div>
+            <div class="mk-persona-item">
+              <span class="mk-persona-n">16%</span>
+              <span class="mk-persona-l">Autres</span>
+              <span class="mk-persona-s">&Eacute;tudiants, retrait&eacute;s</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POURQUOI NOUS ============ -->
+  <section class="mk-sec mk-sec--black mk-sec--center">
+    <div class="mk-wrap">
+      <div class="mk-eyebrow">Notre diff&eacute;rence</div>
+      <h2 class="mk-h2">Pourquoi les marques fintech<br />choisissent <span class="mk-grad">Money Radar.</span></h2>
+      <p class="mk-sec-lead">Nous ne vendons pas de la pub. Nous cr&eacute;ons des <strong>ponts de confiance</strong> entre votre service et des gens pr&ecirc;ts &agrave; l'utiliser.</p>
+
+      <div class="mk-why">
+
+        <div class="mk-why-item">
+          <div class="mk-why-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h3 class="mk-why-title">Audience ultra-qualifi&eacute;e</h3>
+          <p class="mk-why-desc">90% d'investisseurs actifs. Pas de dilution. Chaque vue est un prospect qui comprend d&eacute;j&agrave; votre langage.</p>
+        </div>
+
+        <div class="mk-why-item">
+          <div class="mk-why-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 0 0 1.4 0l4-4a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0L11 15.6"/><path d="m18 10 1-1a1 1 0 0 0 0-1.4l-2-2a1 1 0 0 0-1.4 0l-3 3"/><path d="m14 11-2-2a1 1 0 0 0-1.4 0l-5 5a1 1 0 0 0 0 1.4l2 2a1 1 0 0 0 1.4 0l4-4"/><path d="m10 15-2-2"/></svg>
+          </div>
+          <h3 class="mk-why-title">Confiance &eacute;ditoriale</h3>
+          <p class="mk-why-desc">Des ann&eacute;es de contenu &eacute;ducatif ont forg&eacute; un lien de confiance rare. Quand Money Radar parle, la communaut&eacute; &eacute;coute et agit.</p>
+        </div>
+
+        <div class="mk-why-item">
+          <div class="mk-why-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </div>
+          <h3 class="mk-why-title">Port&eacute;e internationale</h3>
+          <p class="mk-why-desc">Un partenariat, 3 langues. France, Allemagne, Espagne. Scalez gr&acirc;ce &agrave; un seul partenariat m&eacute;dia unifi&eacute;.</p>
+        </div>
+
+        <div class="mk-why-item">
+          <div class="mk-why-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+          </div>
+          <h3 class="mk-why-title">Formats sur-mesure</h3>
+          <p class="mk-why-desc">De l'int&eacute;gration vid&eacute;o au contenu d&eacute;di&eacute;, chaque format est con&ccedil;u pour maximiser votre ROI et vos inscriptions.</p>
+        </div>
+
+        <div class="mk-why-item">
+          <div class="mk-why-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <h3 class="mk-why-title">SEO qui travaille 24/7</h3>
+          <p class="mk-why-desc">Nos articles sur moneyradar.org g&eacute;n&egrave;rent du trafic qualifi&eacute; en continu, longtemps apr&egrave;s la publication, et am&eacute;liorent aussi votre notori&eacute;t&eacute; dans les r&eacute;sum&eacute;s IA.</p>
+        </div>
+
+        <div class="mk-why-item">
+          <div class="mk-why-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .6 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+          </div>
+          <h3 class="mk-why-title">Multi-canal natif</h3>
+          <p class="mk-why-desc">YouTube, newsletters, X, Telegram, SEO, votre message touche votre cible o&ugrave; qu'elle se trouve.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PARTENAIRES ============ -->
+  <section class="mk-sec mk-sec--black" style="padding-top:96px;padding-bottom:96px;border-top:1px solid var(--mk-border);border-bottom:1px solid var(--mk-border);overflow:hidden">
+    <div class="mk-partners-glow" aria-hidden="true"></div>
+    <div class="mk-wrap">
+      <div class="mk-sec--center" style="margin-bottom:64px">
+        <div class="mk-eyebrow">Ils nous font confiance</div>
+        <h2 class="mk-h2 mk-h2--sm" style="margin-bottom:0">Nos partenaires de confiance</h2>
+      </div>
+
+      <div class="mk-logos">
+        <div class="mk-logo"><div class="mk-logo-box mk-logo-box--flush"><img class="mk-logo-img--zoom" src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-xtb.png" alt="XTB" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-gold-avenue.png" alt="Gold Avenue" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img class="mk-logo-img--invert" src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-fundora.png" alt="Fundora" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-greengot.png" alt="Greengot" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-revolut.webp" alt="Revolut" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box mk-logo-box--flush"><img class="mk-logo-img--zoom" src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-revolut-business.png" alt="Revolut Business" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-trade-republic.png" alt="Trade Republic" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-plaud.png" alt="Plaud" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-ledger.png" alt="Ledger" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-coinbase.png" alt="Coinbase" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-binance.png" alt="Binance" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img class="mk-logo-img--invert" src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-incogni.png" alt="Incogni" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-cyberghost.png" alt="Cyberghost VPN" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box mk-logo-box--flush"><img class="mk-logo-img--zoom" src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-deblock.png" alt="Deblock" /></div></div>
+        <div class="mk-logo"><div class="mk-logo-box"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-start-engine.jpg" alt="Start Engine" /></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORMATS DE PARTENARIAT ============ -->
+  <section class="mk-sec mk-sec--dark">
+    <div class="mk-wrap">
+      <div class="mk-eyebrow">Formats de partenariat</div>
+      <h2 class="mk-h2">Choisissez comment faire<br /><span class="mk-grad-green">briller votre marque.</span></h2>
+      <p class="mk-sec-lead">Chaque format a &eacute;t&eacute; test&eacute; et optimis&eacute; pour <strong>maximiser l'impact</strong> aupr&egrave;s d'une audience financi&egrave;re exigeante.</p>
+
+      <div class="mk-formats">
+
+        <div class="mk-format">
+          <span class="mk-format-top" aria-hidden="true"></span>
+          <div class="mk-format-kicker">Youtube</div>
+          <h3 class="mk-format-title">Int&eacute;gration Vid&eacute;o</h3>
+          <p class="mk-format-desc">Segment promotionnel de 60 &agrave; 90 secondes int&eacute;gr&eacute; en introduction de vid&eacute;o. Votre marque b&eacute;n&eacute;ficie d'un message int&eacute;gr&eacute; au coeur de nos vid&eacute;os. Contient aussi un rappel en fin de vid&eacute;o et un qr code a l'&eacute;cran pour optimiser la conversion.</p>
+          <div class="mk-format-foot"><strong>Id&eacute;al pour :</strong> Notori&eacute;t&eacute; + premiers signups</div>
+        </div>
+
+        <div class="mk-format">
+          <span class="mk-format-top" aria-hidden="true"></span>
+          <div class="mk-format-kicker">Youtube</div>
+          <h3 class="mk-format-title">Vid&eacute;o D&eacute;di&eacute;e</h3>
+          <p class="mk-format-desc">Une vid&eacute;o enti&egrave;rement consacr&eacute;e &agrave; votre produit. Test approfondi, d&eacute;monstration, tutoriel, le format qui g&eacute;n&egrave;re le plus de conversions. Les vid&eacute;os d&eacute;di&eacute;es permettent &eacute;galement de g&eacute;n&eacute;rer du traffic sur le long terme et &eacute;tablir sa notori&eacute;t&eacute;.</p>
+          <div class="mk-format-foot"><strong>Id&eacute;al pour :</strong> Cibler une audience qualifi&eacute;e + &eacute;ducation et notori&eacute;t&eacute; sur le service</div>
+        </div>
+
+        <div class="mk-format">
+          <span class="mk-format-top" aria-hidden="true"></span>
+          <div class="mk-format-kicker">SEO</div>
+          <h3 class="mk-format-title">Article Web</h3>
+          <p class="mk-format-desc">Contenu SEO optimis&eacute; sur moneyradar.org. Votre marque appara&icirc;t dans les r&eacute;sultats de recherche et attire du trafic qualifi&eacute; pendant des mois. L'article am&eacute;liore &eacute;galement votre AI SEO et vous permet d'&ecirc;tre mieux mis en avant dans les r&eacute;sum&eacute;s IA, notre site &eacute;tant souvent cit&eacute; comme source.</p>
+          <div class="mk-format-foot"><strong>Id&eacute;al pour :</strong> Trafic long terme + autorit&eacute; de marque + AI SEO</div>
+        </div>
+
+        <div class="mk-format">
+          <span class="mk-format-top" aria-hidden="true"></span>
+          <div class="mk-format-kicker">Multi-plateforme</div>
+          <h3 class="mk-format-title">Pack Social Media</h3>
+          <p class="mk-format-desc">Publication sponsoris&eacute;e sur l'ensemble de nos r&eacute;seaux : X, Instagram, TikTok, Threads, Facebook. Couverture maximale en une seule activation.</p>
+          <div class="mk-format-foot"><strong>Id&eacute;al pour :</strong> Visibilit&eacute; omni-canal</div>
+        </div>
+
+        <div class="mk-format">
+          <span class="mk-format-top" aria-hidden="true"></span>
+          <div class="mk-format-kicker">Substack</div>
+          <h3 class="mk-format-title">Int&eacute;gration Newsletter</h3>
+          <p class="mk-format-desc">Acc&egrave;s direct &agrave; la bo&icirc;te mail de plus de 50 000 investisseurs. Slot 1 en t&ecirc;te de newsletter et slot 2 en milieu de newsletter. Les newsletters sont publi&eacute;es chaque semaines.</p>
+          <div class="mk-format-foot"><strong>Id&eacute;al pour :</strong> Engagement direct + rappel de marque</div>
+        </div>
+
+        <div class="mk-format">
+          <span class="mk-format-top" aria-hidden="true"></span>
+          <div class="mk-format-kicker">Substack</div>
+          <h3 class="mk-format-title">Newsletter D&eacute;di&eacute;e</h3>
+          <p class="mk-format-desc">Une &eacute;dition sp&eacute;ciale de notre newsletter enti&egrave;rement consacr&eacute;e &agrave; votre marque. Un format long, &eacute;ducatif et exclusif envoy&eacute; directement &agrave; nos abonn&eacute;s.</p>
+          <div class="mk-format-foot"><strong>Id&eacute;al pour :</strong> Lancement de produit + &Eacute;ducation approfondie</div>
+        </div>
+
+        <div class="mk-format">
+          <span class="mk-format-top" aria-hidden="true"></span>
+          <div class="mk-format-kicker">Sur mesure</div>
+          <h3 class="mk-format-title">Package Personnalis&eacute;</h3>
+          <p class="mk-format-desc">Une strat&eacute;gie multi-canal con&ccedil;ue sp&eacute;cifiquement pour vos objectifs. Combinez vid&eacute;o, newsletter et SEO pour une domination totale de votre niche.</p>
+          <div class="mk-format-foot"><strong>Id&eacute;al pour :</strong> Campagnes d'envergure &amp; Domination de march&eacute;</div>
+        </div>
+
+      </div>
+
+      <div class="mk-cta-band">
+        <a class="mk-btn-lg mk-btn-lg--primary" href="https://calendly.com/greg-moneyradar/30min" target="_blank" rel="noopener noreferrer">Parlons-en &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUCCESS STORIES ============ -->
+  <section class="mk-sec mk-sec--black" style="overflow:hidden">
+    <div class="mk-wrap">
+      <div class="mk-eyebrow">Impact R&eacute;el</div>
+      <h2 class="mk-h2">Success <span class="mk-grad">Stories.</span></h2>
+      <p class="mk-sec-lead">D&eacute;couvrez comment nous avons aid&eacute; les plus grandes marques de la finance &agrave; atteindre leurs objectifs de croissance.</p>
+
+      <div class="mk-stories">
+
+        <div class="mk-story">
+          <div class="mk-story-head">
+            <div class="mk-story-logo"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-gold-avenue.png" alt="Gold Avenue" /></div>
+            <span class="mk-story-pill">Or &amp; M&eacute;taux Pr&eacute;cieux</span>
+          </div>
+          <div class="mk-story-list">
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>+5,000 nouveaux investisseurs</span>
+            </div>
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Repeats customers &agrave; chaque vid&eacute;o</span>
+            </div>
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Volume d'achat record</span>
+            </div>
+          </div>
+          <div class="mk-story-quote">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2H4c-1.25 0-2 .75-2 2v4c0 1.25.75 2 2 2h4c0 4-4 6-4 6z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2h-4c-1.25 0-2 .75-2 2v4c0 1.25.75 2 2 2h4c0 4-4 6-4 6z"/></svg>
+            <p>"Money Radar a su capter une audience d'investisseurs matures et s&eacute;rieux, parfaitement align&eacute;e avec notre offre de m&eacute;taux pr&eacute;cieux."</p>
+          </div>
+        </div>
+
+        <div class="mk-story">
+          <div class="mk-story-head">
+            <div class="mk-story-logo"><img class="mk-logo-img--zoom" src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-xtb.png" alt="XTB" /></div>
+            <span class="mk-story-pill">Courtier en Bourse</span>
+          </div>
+          <div class="mk-story-list">
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Plusieurs Millions d'euros d&eacute;pos&eacute;s</span>
+            </div>
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>3 ans de partenariat</span>
+            </div>
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Top 1 source d'acquisition FR</span>
+            </div>
+          </div>
+          <div class="mk-story-quote">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2H4c-1.25 0-2 .75-2 2v4c0 1.25.75 2 2 2h4c0 4-4 6-4 6z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2h-4c-1.25 0-2 .75-2 2v4c0 1.25.75 2 2 2h4c0 4-4 6-4 6z"/></svg>
+            <p>"Un partenariat strat&eacute;gique qui dure depuis des ann&eacute;es. La confiance de leur communaut&eacute; se traduit directement en volume de trading."</p>
+          </div>
+        </div>
+
+        <div class="mk-story">
+          <div class="mk-story-head">
+            <div class="mk-story-logo"><img src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-ledger.png" alt="Ledger" /></div>
+            <span class="mk-story-pill">le #1 du wallet Crypto</span>
+          </div>
+          <div class="mk-story-list">
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Tutoriels clairs et pr&eacute;cis</span>
+            </div>
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Taux de conversion record</span>
+            </div>
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Notori&eacute;t&eacute; renforc&eacute;e</span>
+            </div>
+          </div>
+          <div class="mk-story-quote">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2H4c-1.25 0-2 .75-2 2v4c0 1.25.75 2 2 2h4c0 4-4 6-4 6z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2h-4c-1.25 0-2 .75-2 2v4c0 1.25.75 2 2 2h4c0 4-4 6-4 6z"/></svg>
+            <p>"Leur capacit&eacute; &agrave; vulgariser des concepts complexes de s&eacute;curit&eacute; est unique. C'est le partenaire id&eacute;al pour l'&eacute;ducation produit."</p>
+          </div>
+        </div>
+
+        <div class="mk-story">
+          <div class="mk-story-head">
+            <div class="mk-story-logo"><img class="mk-logo-img--invert" src="https://moneyradar.org/wp-content/uploads/2026/08/mediakit-logo-fundora.png" alt="Fundora" /></div>
+            <span class="mk-story-pill">Private Equity</span>
+          </div>
+          <div class="mk-story-list">
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>+8,000 utilisateurs actifs</span>
+            </div>
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Co&ucirc;t d'acquisition optimis&eacute;</span>
+            </div>
+            <div class="mk-story-li">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Forte r&eacute;tention</span>
+            </div>
+          </div>
+          <div class="mk-story-quote">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2H4c-1.25 0-2 .75-2 2v4c0 1.25.75 2 2 2h4c0 4-4 6-4 6z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.75-2-2-2h-4c-1.25 0-2 .75-2 2v4c0 1.25.75 2 2 2h4c0 4-4 6-4 6z"/></svg>
+            <p>"Leur approche p&eacute;dagogique de la finance est le compl&eacute;ment parfait pour notre plateforme. Les r&eacute;sultats d&eacute;passent nos attentes."</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL ============ -->
+  <section id="mk-contact" class="mk-cta">
+    <div class="mk-cta-glow" aria-hidden="true"></div>
+
+    <div class="mk-cta-inner">
+      <h2 class="mk-h2">Pr&ecirc;t &agrave; faire briller<br />votre marque <span class="mk-grad">fintech</span> ?</h2>
+      <p class="mk-cta-lead">Discutons de votre prochaine campagne. Nous construisons des partenariats sur-mesure pour vous accompagner au mieux dans vos objectifs.</p>
+
+      <div class="mk-cta-btns">
+        <a class="mk-btn-lg mk-btn-lg--primary" href="https://calendly.com/greg-moneyradar/30min" target="_blank" rel="noopener noreferrer">Parlons-en &rarr;</a>
+        <a class="mk-btn-lg mk-btn-lg--ghost" href="https://docs.google.com/spreadsheets/d/1s0FLuaXt_doSNFtCK_mhjqCRFmSpGO7weTCBkZx9wgM/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Voir la grille tarifaire</a>
+      </div>
+
+      <div class="mk-contact">
+        <div class="mk-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <a href="mailto:contact@moneyradar.org">contact@moneyradar.org</a>
+        </div>
+        <div class="mk-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="https://wa.me/821068529970" target="_blank" rel="noopener noreferrer">+82 10 6852 9970</a>
+        </div>
+        <div class="mk-contact-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          <a href="https://t.me/MoneyRadar_FR" target="_blank" rel="noopener noreferrer">@MoneyRadar_FR</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
